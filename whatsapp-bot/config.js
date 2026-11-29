@@ -3,7 +3,7 @@
 export const CONTACTS = {
   // Chairman uses the bot number itself (Business app coexistence), so no separate number is needed.
   bookings: process.env.BOOKINGS_NUMBER || '2348131227047', // customer service 1
-  support: process.env.SUPPORT_NUMBER || '2340000000003',   // customer service 2
+  support: process.env.SUPPORT_NUMBER || '2348034803504',   // customer service 2
 };
 
 export const COMPANY = 'Raudah Travels & Tours';
@@ -38,7 +38,7 @@ export const TEXT = {
   welcome: `Welcome to ${COMPANY} contact line! 🕋\n\nHow can I help you today? Please select from the options.`,
   pickUmrah: 'Please select your preferred Umrah package:',
   pickHajj: 'Please select your preferred Hajj package:',
-  hajjNone: 'Hajj package details are coming soon. Tap below to speak with our booking team.',
+  hajjNone: 'Alhamdulillah, all our Hajj packages are fully booked (sold out). Please type *menu* to see other options, or tap below to speak with our booking team about future Hajj.',
   // Chairman uses the bot number itself (Business app coexistence), so no separate number is needed.
   chairman: 'Thank you. Your message has been passed to the Chairman, who will reply to you here shortly. 🙏\n\nType *menu* any time to see the options again.',
   special: 'Thank you. Please type your special request now. The Chairman will reply to you here shortly. 🙏\n\nType *menu* any time to see the options again.',

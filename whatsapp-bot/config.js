@@ -8,22 +8,22 @@ export const CONTACTS = {
 
 export const COMPANY = 'Raudah Travels & Tours';
 
-// Source: Umrah flyer (Saudi Airlines). All departures are Kano (KAN) -> Jeddah (JED).
-// Prices per airport and class. Only Kano prices are known so far: add Abuja / Lagos here when you have them.
-const KANO_PRICES = { Economy: '₦2,700,000', Luxury: '₦3,000,000', Premium: '₦6,000,000' };
+// Source: Umrah flyer (Saudi Airlines), departures to Jeddah (JED) from Abuja, Kano and Lagos.
+// Package categories and prices (same for all 3 airports). To give an airport its own prices, edit the line in mk().
+const PRICES = { Economy: '₦2,700,000', Luxury: '₦3,000,000', Premium: '₦6,000,000' };
 const mk = (id, dep, ret, depYear = 2026) => ({
   id: `umrah_${id}`,
   title: `${dep} Package`,
   airline: 'Saudi Airlines',
   departure: `${dep}, ${depYear}`,
   arrival: ret, // return flight JED -> KAN
-  prices: { 'Kano (KAN)': KANO_PRICES },
+  prices: { Abuja: PRICES, Kano: PRICES, Lagos: PRICES }, // same dates and prices for all 3 airports
 });
 
 // WhatsApp limits: row title <= 24 chars, description <= 72 chars, max 10 rows per list.
 // 08 December is SOLD OUT on the flyer, so it is not listed.
 export const UMRAH_PACKAGES = [
-  mk('dec10', '10 December', 'TBA'), // return date hidden on flyer: confirm
+  mk('dec10', '10 December', '2 January, 2027'),
   mk('dec19', '19 December', '2 January, 2027'),
   mk('dec20', '20 December', '3 January, 2027'),
   mk('dec24', '24 December', '2 January, 2027'),

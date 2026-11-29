@@ -43,7 +43,7 @@ function packageDetails(p) {
   const prices = Object.entries(p.prices)
     .map(([airport, tiers]) => `✈️ *${airport}*\n` + Object.entries(tiers).map(([t, v]) => `   ${t}: ${v}`).join('\n'))
     .join('\n');
-  return `*${p.title}*\n${p.airline ? p.airline + '\n' : ''}\n🛫 Departure: ${p.departure}\n🛬 Return: ${p.arrival}\n\n*Price per airport*\n${prices}`;
+  return `*${p.title}*\n${p.airline ? p.airline + '\n' : ''}\n🛫 Departure: ${p.departure}\n🛬 Return: ${p.arrival}\n\n*Price per airport (package category)*\n${prices}`;
 }
 
 /**

@@ -1,8 +1,8 @@
 // ============ EDIT THIS FILE: all your business content lives here ============
 // Phone numbers: digits only, with country code, no "+" (e.g. 2348012345678)
 export const CONTACTS = {
-  chairman: process.env.CHAIRMAN_NUMBER || '2340000000001',
-  bookings: process.env.BOOKINGS_NUMBER || '2340000000002', // customer service 1
+  chairman: process.env.CHAIRMAN_NUMBER || '2348035378973',
+  bookings: process.env.BOOKINGS_NUMBER || '2348131227047', // customer service 1
   support: process.env.SUPPORT_NUMBER || '2340000000003',   // customer service 2
 };
 

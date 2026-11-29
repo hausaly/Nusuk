@@ -3,6 +3,10 @@ import crypto from 'node:crypto';
 import { handle } from './bot.js';
 import { CONTACTS } from './config.js';
 
+// Clients handed to the Chairman: bot stays silent so it doesn't interrupt (resets on restart)
+const paused = new Map();
+const PAUSE_MS = 12 * 3600 * 1000;
+
 const { VERIFY_TOKEN, WHATSAPP_TOKEN, PHONE_NUMBER_ID, APP_SECRET, PORT = 3000 } = process.env;
 const GRAPH = `https://graph.facebook.com/v21.0/${PHONE_NUMBER_ID}/messages`;
 
@@ -23,10 +27,14 @@ async function onMessage(m, contact) {
   const msg = m.type === 'interactive'
     ? { id: m.interactive?.list_reply?.id || m.interactive?.button_reply?.id }
     : { text: m.text?.body };
-  const { replies, alert } = handle(msg, { from: m.from, name: contact?.profile?.name });
+  const isMenu = /^\s*(menu|hi|hello|start)\s*$/i.test(msg.text || '');
+  if (paused.get(m.from) > Date.now() && !isMenu && !msg.id) return;
+  paused.delete(m.from);
+  const { replies, alert, handover } = handle(msg, { from: m.from, name: contact?.profile?.name });
+  if (handover) paused.set(m.from, Date.now() + PAUSE_MS);
   for (const r of replies) await sendReply(m.from, r);
-  // Alert only works if the chairman messaged this number in the last 24h (WhatsApp rule)
-  if (alert) await send(CONTACTS.chairman, { type: 'text', text: { body: alert } });
+  // Alert to the support agent only works if they messaged this number in the last 24h (WhatsApp rule)
+  if (alert) await send(CONTACTS.support, { type: 'text', text: { body: alert } });
 }
 
 const validSig = (raw, sig) => {

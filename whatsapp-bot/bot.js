@@ -45,7 +45,7 @@ function packageDetails(p) {
 }
 
 /**
- * Pure function: (incoming message) -> { replies: [interactive|text], alert?: string }
+ * Pure function: (incoming message) -> { replies: [interactive|text], alert?: string, handover?: boolean }
  * `msg` = { type: 'text'|'interactive', text?, id? }, `from` = client number, `name` = profile name
  */
 export function handle(msg, { from, name }) {
@@ -68,12 +68,9 @@ export function handle(msg, { from, name }) {
     };
   }
 
+  // Chairman answers from the same number (WhatsApp Business app coexistence), so no link: just pause the bot.
   if (id === 'menu_chairman' || id === 'menu_special') {
-    const topic = id === 'menu_chairman' ? 'Speak with Chairman' : 'Special Request';
-    return {
-      replies: [ctaButton(id === 'menu_chairman' ? TEXT.chairman : TEXT.special, 'Chat with Chairman', waLink(CONTACTS.chairman, `Hello, I would like to: ${topic}.`))],
-      alert: `🔔 ${topic}\nClient: ${name || 'Unknown'}\nNumber: +${from}`,
-    };
+    return { replies: [id === 'menu_chairman' ? TEXT.chairman : TEXT.special], handover: true };
   }
 
   if (id === 'menu_support') {

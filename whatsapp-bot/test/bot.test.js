@@ -16,10 +16,12 @@ test('package shows prices + BOOK NOW link to bookings agent', () => {
   assert.equal(r.action.parameters.display_text, 'BOOK NOW!');
   assert.match(r.action.parameters.url, /^https:\/\/wa\.me\/\d+/);
 });
-test('chairman + special alert chairman; support alerts', () => {
-  assert.ok(handle({ id: 'menu_chairman' }, ctx).alert.includes('+2348000000000'));
-  assert.ok(handle({ id: 'menu_special' }, ctx).alert);
-  assert.ok(handle({ id: 'menu_support' }, ctx).alert);
+test('chairman + special pause the bot, no link; support alerts agent', () => {
+  for (const id of ['menu_chairman', 'menu_special']) {
+    const r = handle({ id }, ctx);
+    assert.equal(r.handover, true); assert.equal(typeof r.replies[0], 'string');
+  }
+  assert.ok(handle({ id: 'menu_support' }, ctx).alert.includes('+2348000000000'));
 });
 test('row titles within WhatsApp 24 char limit', () => {
   for (const id of ['menu_umrah']) for (const row of handle({ id }, ctx).replies[0].action.sections[0].rows) assert.ok(row.title.length <= 24);

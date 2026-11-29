@@ -7,7 +7,7 @@ const bot = (r) => ({ side: 'in', r });
 const scenes = [
   { name: '1-welcome-menu', title: 'Client says hi → main menu', chat: [user('Hi'), ...S({ text: 'hi' }).map(bot)] },
   { name: '2-umrah-packages', title: 'Book Umrah Package → package list', chat: [user('Book Umrah Package'), ...S({ id: 'menu_umrah' }).map(bot)] },
-  { name: '3-package-book-now', title: 'Package details + BOOK NOW!', chat: [user('December 10 Package'), ...S({ id: 'umrah_dec10' }).map(bot)] },
+  { name: '3-package-book-now', title: 'Package details + BOOK NOW!', chat: [user('20 December Package'), ...S({ id: 'umrah_dec20' }).map(bot)] },
   { name: '4-chairman-handover', title: 'Speak with Chairman → bot hands over', chat: [user('Speak with Chairman'), ...S({ id: 'menu_chairman' }).map(bot), { side: 'chair', text: 'Assalamu alaikum, how may I help you?' }] },
   { name: '5-support', title: 'Complaints & Support → support agent', chat: [user('Complaints & Support'), ...S({ id: 'menu_support' }).map(bot)] },
 ];

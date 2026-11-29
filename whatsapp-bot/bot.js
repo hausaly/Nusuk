@@ -40,8 +40,10 @@ const ctaButton = (body, label, url) => ({
 });
 
 function packageDetails(p) {
-  const prices = Object.entries(p.prices).map(([a, v]) => `✈️ ${a}: ${v}`).join('\n');
-  return `*${p.title}*\n\n🛫 Departure: ${p.departure}\n🛬 Arrival: ${p.arrival}\n\n*Price per airport*\n${prices}`;
+  const prices = Object.entries(p.prices)
+    .map(([airport, tiers]) => `✈️ *${airport}*\n` + Object.entries(tiers).map(([t, v]) => `   ${t}: ${v}`).join('\n'))
+    .join('\n');
+  return `*${p.title}*\n${p.airline ? p.airline + '\n' : ''}\n🛫 Departure: ${p.departure}\n🛬 Return: ${p.arrival}\n\n*Price per airport*\n${prices}`;
 }
 
 /**

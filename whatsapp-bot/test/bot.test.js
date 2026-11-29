@@ -8,11 +8,11 @@ test('any text shows 5-option menu', () => {
   assert.equal(r.action.sections[0].rows.length, 5);
 });
 test('umrah lists packages', () => {
-  assert.equal(handle({ id: 'menu_umrah' }, ctx).replies[0].action.sections[0].rows.length, 3);
+  assert.equal(handle({ id: 'menu_umrah' }, ctx).replies[0].action.sections[0].rows.length, 6);
 });
 test('package shows prices + BOOK NOW link to bookings agent', () => {
-  const r = handle({ id: 'umrah_dec10' }, ctx).replies[0];
-  assert.match(r.body.text, /Abuja/); assert.match(r.body.text, /Kano/); assert.match(r.body.text, /Lagos/);
+  const r = handle({ id: 'umrah_dec20' }, ctx).replies[0];
+  assert.match(r.body.text, /Kano/); assert.match(r.body.text, /Economy: ₦2,700,000/); assert.match(r.body.text, /Premium: ₦6,000,000/);
   assert.equal(r.action.parameters.display_text, 'BOOK NOW!');
   assert.match(r.action.parameters.url, /^https:\/\/wa\.me\/\d+/);
 });

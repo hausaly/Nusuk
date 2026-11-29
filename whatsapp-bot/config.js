@@ -1,7 +1,8 @@
 // ============ EDIT THIS FILE: all your business content lives here ============
 // Phone numbers: digits only, with country code, no "+" (e.g. 2348012345678)
 export const CONTACTS = {
-  chairman: process.env.CHAIRMAN_NUMBER || '2348035378973',
+  // NOTE: +2348035378973 is the BOT line (public number on ads). Chairman needs a DIFFERENT number.
+  chairman: process.env.CHAIRMAN_NUMBER || '2340000000001',
   bookings: process.env.BOOKINGS_NUMBER || '2348131227047', // customer service 1
   support: process.env.SUPPORT_NUMBER || '2340000000003',   // customer service 2
 };
@@ -41,6 +42,7 @@ export const TEXT = {
   pickUmrah: 'Please select your preferred Umrah package:',
   pickHajj: 'Please select your preferred Hajj package:',
   hajjNone: 'Hajj package details are coming soon. Tap below to speak with our booking team.',
+  // NOTE: +2348035378973 is the BOT line (public number on ads). Chairman needs a DIFFERENT number.
   chairman: 'Tap below to chat directly with the Chairman. 🙏',
   special: 'Tap below to send your special request directly to the Chairman. 🙏',
   support: 'We are sorry for any inconvenience. Tap below to chat with our support team.',

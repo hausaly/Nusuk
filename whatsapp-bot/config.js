@@ -42,7 +42,8 @@ export const TEXT = {
   pickHajj: 'Please select your preferred Hajj package:',
   hajjNone: 'Hajj package details are coming soon. Tap below to speak with our booking team.',
   // Chairman uses the bot number itself (Business app coexistence), so no separate number is needed.
-  special: 'Tap below to send your special request directly to the Chairman. 🙏',
+  chairman: 'Thank you. Your message has been passed to the Chairman, who will reply to you here shortly. 🙏\n\nType *menu* any time to see the options again.',
+  special: 'Thank you. Please type your special request now. The Chairman will reply to you here shortly. 🙏\n\nType *menu* any time to see the options again.',
   support: 'We are sorry for any inconvenience. Tap below to chat with our support team.',
   fallback: "Sorry, I didn't understand that. Please choose an option from the menu.",
 };

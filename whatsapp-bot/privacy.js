@@ -15,3 +15,11 @@ export const PRIVACY_HTML = `<!doctype html><html lang="en"><head><meta charset=
 <h2>Contact</h2>
 <p>Raudah Travels &amp; Tours, WhatsApp: +234 803 537 8973.</p>
 </body></html>`;
+
+export const DELETION_HTML = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Data Deletion | Raudah Travels &amp; Tours</title>
+<style>body{font-family:system-ui,Arial,sans-serif;max-width:720px;margin:0 auto;padding:24px 16px;line-height:1.6;color:#222}</style></head><body>
+<h1>Data Deletion Instructions</h1>
+<p>To have your information deleted, send the message <b>"Delete my data"</b> on WhatsApp to Raudah Travels &amp; Tours at <b>+234 803 537 8973</b> from the number you want removed.</p>
+<p>We will delete your chat records and contact details from our systems within 30 days, except where the law requires us to keep records, and we will confirm by WhatsApp when it is done.</p>
+<p>See also our <a href="/privacy">Privacy Policy</a>.</p>
+</body></html>`;

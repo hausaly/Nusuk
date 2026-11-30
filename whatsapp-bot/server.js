@@ -2,6 +2,7 @@ import http from 'node:http';
 import crypto from 'node:crypto';
 import { handle } from './bot.js';
 import { CONTACTS } from './config.js';
+import { PRIVACY_HTML } from './privacy.js';
 
 // Clients handed to the Chairman: bot stays silent so it doesn't interrupt (resets on restart)
 const paused = new Map();
@@ -47,6 +48,7 @@ const validSig = (raw, sig) => {
 http.createServer((req, res) => {
   const url = new URL(req.url, 'http://x');
   if (url.pathname === '/health') return res.end('ok');
+  if (url.pathname === '/privacy') return res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' }).end(PRIVACY_HTML);
   if (url.pathname !== '/webhook') return res.writeHead(404).end();
 
   if (req.method === 'GET') { // Meta verification handshake

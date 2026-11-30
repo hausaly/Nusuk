@@ -24,6 +24,7 @@ const sendReply = (to, r) =>
   send(to, r.type ? { type: 'interactive', interactive: r } : { type: 'text', text: { body: r } });
 
 async function onMessage(m, contact) {
+  console.log('Incoming', m.type, 'from', m.from);
   const msg = m.type === 'interactive'
     ? { id: m.interactive?.list_reply?.id || m.interactive?.button_reply?.id }
     : { text: m.text?.body };
@@ -56,7 +57,8 @@ http.createServer((req, res) => {
   let raw = '';
   req.on('data', (c) => (raw += c));
   req.on('end', () => {
-    if (!validSig(raw, req.headers['x-hub-signature-256'])) return res.writeHead(401).end();
+    if (!validSig(raw, req.headers['x-hub-signature-256'])) { console.error('Bad signature: check APP_SECRET'); return res.writeHead(401).end(); }
+    console.log('Webhook POST received');
     res.writeHead(200).end(); // ack fast, process after
     try {
       for (const e of JSON.parse(raw).entry || [])

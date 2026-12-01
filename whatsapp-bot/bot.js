@@ -1,4 +1,4 @@
-import { CONTACTS, UMRAH_PACKAGES, HAJJ_PACKAGES, TEXT } from './config.js';
+import { CONTACTS, UMRAH_PACKAGES, RAMADAN_PACKAGES, TEXT } from './config.js';
 
 const waLink = (num, msg) => `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
 const cut = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
@@ -12,9 +12,12 @@ const mainMenu = () => ({
       title: 'Options',
       rows: [
         { id: 'menu_umrah', title: 'Book Umrah Package' },
+        // WhatsApp row titles are limited to 24 characters, so the full name goes in the description
+        { id: 'menu_ramadan', title: 'Umrah Ramadan Package', description: 'Book Umrah Ramadan Package' },
         { id: 'menu_hajj', title: 'Book Hajj Package' },
         { id: 'menu_special', title: 'Special Requests' },
-        { id: 'menu_support', title: 'Complaints & Support' },
+        { id: 'menu_complain', title: 'Customer Complain' },
+        { id: 'menu_support', title: 'Customer Support' },
         { id: 'menu_chairman', title: 'Speak with Chairman' },
       ],
     }],
@@ -40,46 +43,40 @@ const ctaButton = (body, label, url) => ({
 });
 
 function packageDetails(p) {
-  const prices = Object.entries(p.prices)
-    .map(([airport, tiers]) => `✈️ *${airport}*\n` + Object.entries(tiers).map(([t, v]) => `   ${t}: ${v}`).join('\n'))
-    .join('\n');
-  return `*${p.title}*\n${p.airline ? p.airline + '\n' : ''}\n🛫 Departure: ${p.departure}\n🛬 Return: ${p.arrival}\n\n*Price per airport (package category)*\n${prices}`;
+  const tiers = Object.entries(p.prices).map(([t, v]) => `   ${t}: ${v}`).join('\n');
+  return `*${p.title}*\n\n🛫 Departure: ${p.departure}\n🛬 Return: ${p.arrival}\nPackage Category:\n✈️ ${p.airports.join(', ')}\n${tiers}`;
 }
 
 /**
- * Pure function: (incoming message) -> { replies: [interactive|text], alert?: string, handover?: boolean }
- * `msg` = { type: 'text'|'interactive', text?, id? }, `from` = client number, `name` = profile name
+ * Pure function: (incoming message) -> { replies: [interactive|text], handover?: boolean }
+ * handover = the bot goes quiet for this client so the team can reply from the phone.
  */
-export function handle(msg, { from, name }) {
+export function handle(msg) {
   const id = msg.id || '';
-  const all = [...UMRAH_PACKAGES, ...HAJJ_PACKAGES];
+  const all = [...UMRAH_PACKAGES, ...RAMADAN_PACKAGES];
 
   if (id === 'menu_umrah') return { replies: [packageList(UMRAH_PACKAGES, TEXT.pickUmrah)] };
+  if (id === 'menu_ramadan') return { replies: [packageList(RAMADAN_PACKAGES, TEXT.pickRamadan)] };
 
   if (id === 'menu_hajj') {
-    if (!HAJJ_PACKAGES.length) {
-      return { replies: [ctaButton(TEXT.hajjNone, 'Chat with Bookings', waLink(CONTACTS.bookings, 'Hello, I want to book a Hajj package.'))] };
-    }
-    return { replies: [packageList(HAJJ_PACKAGES, TEXT.pickHajj)] };
+    return { replies: [ctaButton(TEXT.hajj, 'Chat with Bookings', waLink(CONTACTS.bookings, 'Hello, I want to make a deposit for the 2028 Hajj package.'))] };
   }
 
   const pkg = all.find((p) => p.id === id);
   if (pkg) {
-    return {
-      replies: [ctaButton(packageDetails(pkg), 'BOOK NOW!', waLink(CONTACTS.bookings, `Hello, I want to book the ${pkg.title}.`))],
-    };
+    return { replies: [ctaButton(packageDetails(pkg), 'BOOK NOW!', waLink(CONTACTS.bookings, `Hello, I want to book the ${pkg.title}.`))] };
   }
 
-  // Chairman answers from the same number (WhatsApp Business app coexistence), so no link: just pause the bot.
+  if (id === 'menu_complain') {
+    return { replies: [ctaButton(TEXT.complain, 'Send Complaint', waLink(CONTACTS.complaints, 'Hello, I have a complaint.'))] };
+  }
+  if (id === 'menu_support') {
+    return { replies: [ctaButton(TEXT.support, 'Chat with Support', waLink(CONTACTS.support, 'Hello, I need customer support.'))] };
+  }
+
+  // Chairman answers from the bot's own number: confirm, then pause the bot for this client.
   if (id === 'menu_chairman' || id === 'menu_special') {
     return { replies: [id === 'menu_chairman' ? TEXT.chairman : TEXT.special], handover: true };
-  }
-
-  if (id === 'menu_support') {
-    return {
-      replies: [ctaButton(TEXT.support, 'Chat with Support', waLink(CONTACTS.support, 'Hello, I need help / have a complaint.'))],
-      alert: `🔔 Complaints & Support\nClient: ${name || 'Unknown'}\nNumber: +${from}`,
-    };
   }
 
   // Any other text (hi, hello, menu, ...) shows the main menu

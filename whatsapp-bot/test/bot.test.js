@@ -1,28 +1,44 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { handle } from '../bot.js';
-const ctx = { from: '2348000000000', name: 'Aminu' };
 
-test('any text shows 5-option menu', () => {
-  const r = handle({ text: 'hi' }, ctx).replies[0];
-  assert.equal(r.action.sections[0].rows.length, 5);
+const rows = (r) => r.action.sections[0].rows;
+const text = (r) => r.body.text;
+const url = (r) => r.action.parameters.url;
+
+test('menu: 7 options in order, no emoji in welcome', () => {
+  const r = handle({ text: 'hi' }).replies[0];
+  assert.deepEqual(rows(r).map((x) => x.title), ['Book Umrah Package', 'Umrah Ramadan Package', 'Book Hajj Package', 'Special Requests', 'Customer Complain', 'Customer Support', 'Speak with Chairman']);
+  assert.doesNotMatch(text(r), /\p{Extended_Pictographic}/u);
+  for (const x of rows(r)) assert.ok(x.title.length <= 24 && (x.description || '').length <= 72);
 });
-test('umrah lists packages', () => {
-  assert.equal(handle({ id: 'menu_umrah' }, ctx).replies[0].action.sections[0].rows.length, 6);
+
+test('umrah list has 6 packages; details use the new layout', () => {
+  assert.equal(rows(handle({ id: 'menu_umrah' }).replies[0]).length, 6);
+  const t = text(handle({ id: 'umrah_dec10' }).replies[0]);
+  assert.ok(t.includes('🛫 Departure: 10 December, 2026\n🛬 Return: 2 January, 2027\nPackage Category:\n✈️ Abuja, Kano, Lagos\n   Economy: ₦2,700,000\n   Luxury: ₦3,000,000\n   Premium: ₦6,000,000'));
+  assert.match(url(handle({ id: 'umrah_dec10' }).replies[0]), /^https:\/\/wa\.me\/2348131227047/);
 });
-test('package shows prices + BOOK NOW link to bookings agent', () => {
-  const r = handle({ id: 'umrah_dec20' }, ctx).replies[0];
-  assert.match(r.body.text, /Kano/); assert.match(r.body.text, /Economy: ₦2,700,000/); assert.match(r.body.text, /Premium: ₦6,000,000/);
-  assert.equal(r.action.parameters.display_text, 'BOOK NOW!');
-  assert.match(r.action.parameters.url, /^https:\/\/wa\.me\/\d+/);
+
+test('ramadan option and details', () => {
+  const list = handle({ id: 'menu_ramadan' }).replies[0];
+  assert.deepEqual(rows(list).map((x) => [x.title, x.description]), [['7 February Package', '7 February, 2027 - 20 March, 2027']]);
+  const t = text(handle({ id: 'ramadan_feb7' }).replies[0]);
+  assert.ok(t.includes('Departure: 7 February, 2027') && t.includes('Return: 20 March, 2027'));
+  assert.ok(t.includes('Economy: ₦4,700,000') && t.includes('Luxury: ₦6,000,000') && t.includes('Premium: ₦11,000,000'));
 });
-test('chairman + special pause the bot, no link; support alerts agent', () => {
+
+test('hajj message', () => {
+  assert.equal(text(handle({ id: 'menu_hajj' }).replies[0]), 'Sorry All 2027 Hajj package sold out.\nDeposit for 2028 Hajj package is open');
+});
+
+test('complain and support go to +2348131227047', () => {
+  for (const id of ['menu_complain', 'menu_support']) assert.match(url(handle({ id }).replies[0]), /^https:\/\/wa\.me\/2348131227047/);
+});
+
+test('chairman + special pause the bot and stay on the bot number', () => {
   for (const id of ['menu_chairman', 'menu_special']) {
-    const r = handle({ id }, ctx);
+    const r = handle({ id });
     assert.equal(r.handover, true); assert.equal(typeof r.replies[0], 'string');
   }
-  assert.ok(handle({ id: 'menu_support' }, ctx).alert.includes('+2348000000000'));
-});
-test('row titles within WhatsApp 24 char limit', () => {
-  for (const id of ['menu_umrah']) for (const row of handle({ id }, ctx).replies[0].action.sections[0].rows) assert.ok(row.title.length <= 24);
 });

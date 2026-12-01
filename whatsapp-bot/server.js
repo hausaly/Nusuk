@@ -1,7 +1,6 @@
 import http from 'node:http';
 import crypto from 'node:crypto';
 import { handle } from './bot.js';
-import { CONTACTS } from './config.js';
 import { PRIVACY_HTML, DELETION_HTML } from './privacy.js';
 
 // Clients handed to the Chairman: bot stays silent so it doesn't interrupt (resets on restart)
@@ -24,7 +23,7 @@ async function send(to, payload) {
 const sendReply = (to, r) =>
   send(to, r.type ? { type: 'interactive', interactive: r } : { type: 'text', text: { body: r } });
 
-async function onMessage(m, contact) {
+async function onMessage(m) {
   console.log('Incoming', m.type, 'from', m.from);
   const msg = m.type === 'interactive'
     ? { id: m.interactive?.list_reply?.id || m.interactive?.button_reply?.id }
@@ -32,11 +31,9 @@ async function onMessage(m, contact) {
   const isMenu = /^\s*(menu|hi|hello|start)\s*$/i.test(msg.text || '');
   if (paused.get(m.from) > Date.now() && !isMenu && !msg.id) return;
   paused.delete(m.from);
-  const { replies, alert, handover } = handle(msg, { from: m.from, name: contact?.profile?.name });
+  const { replies, handover } = handle(msg);
   if (handover) paused.set(m.from, Date.now() + PAUSE_MS);
   for (const r of replies) await sendReply(m.from, r);
-  // Alert to the support agent only works if they messaged this number in the last 24h (WhatsApp rule)
-  if (alert) await send(CONTACTS.support, { type: 'text', text: { body: alert } });
 }
 
 const validSig = (raw, sig) => {
@@ -67,7 +64,7 @@ http.createServer((req, res) => {
       for (const e of JSON.parse(raw).entry || [])
         for (const ch of e.changes || [])
           for (const m of ch.value?.messages || [])
-            onMessage(m, ch.value.contacts?.[0]).catch((err) => console.error(err));
+            onMessage(m).catch((err) => console.error(err));
     } catch (err) { console.error(err); }
   });
 }).listen(PORT, () => console.log('Bot listening on', PORT));

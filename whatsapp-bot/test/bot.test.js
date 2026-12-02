@@ -13,11 +13,15 @@ test('menu: 7 options in order, no emoji in welcome', () => {
   for (const x of rows(r)) assert.ok(x.title.length <= 24 && (x.description || '').length <= 72);
 });
 
-test('umrah list has 6 packages; details use the new layout', () => {
+test('umrah list has 6 packages; details use the new layout; BOOK NOW stays on this number', () => {
   assert.equal(rows(handle({ id: 'menu_umrah' }).replies[0]).length, 6);
   const t = text(handle({ id: 'umrah_dec10' }).replies[0]);
   assert.ok(t.includes('🛫 *Departure:* 10 December, 2026\n🛬 *Return:* 2 January, 2027\n\n*Package Category:*\n\n✈️ Abuja, Kano, Lagos\n▪️ *Economy:* ₦2,700,000\n▪️ *Luxury:* ₦3,000,000\n▪️ *Premium:* ₦6,000,000'));
-  assert.match(url(handle({ id: 'umrah_dec10' }).replies[0]), /^https:\/\/wa\.me\/2348131227047/);
+  const btn = handle({ id: 'umrah_dec10' }).replies[0];
+  assert.equal(btn.action.buttons[0].reply.title, 'BOOK NOW!');
+  const done = handle({ id: btn.action.buttons[0].reply.id });
+  assert.equal(done.handover, true);
+  assert.match(done.replies[0], /10 December Package has been received/);
 });
 
 test('ramadan option and details', () => {

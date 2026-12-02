@@ -42,6 +42,13 @@ const ctaButton = (body, label, url) => ({
   action: { name: 'cta_url', parameters: { display_text: cut(label, 20), url } },
 });
 
+// One reply button: tapping it sends the button id back to the bot (the booking stays on this number)
+const replyButton = (body, label, id) => ({
+  type: 'button',
+  body: { text: body },
+  action: { buttons: [{ type: 'reply', reply: { id, title: cut(label, 20) } }] },
+});
+
 function packageDetails(p) {
   const tiers = Object.entries(p.prices).map(([t, v]) => `▪️ *${t}:* ${v}`).join('\n');
   return (
@@ -69,9 +76,11 @@ export function handle(msg) {
   if (id === 'menu_hajj') return { replies: [TEXT.hajj], handover: true };
 
   const pkg = all.find((p) => p.id === id);
-  if (pkg) {
-    return { replies: [ctaButton(packageDetails(pkg), 'BOOK NOW!', waLink(CONTACTS.bookings, `Hello, I want to book the ${pkg.title}.`))] };
-  }
+  if (pkg) return { replies: [replyButton(packageDetails(pkg), 'BOOK NOW!', `book_${pkg.id}`)] };
+
+  // BOOK NOW! pressed: the team completes the booking on this number, so confirm and pause the bot
+  const booked = all.find((p) => id === `book_${p.id}`);
+  if (booked) return { replies: [TEXT.booked(booked.title)], handover: true };
 
   if (id === 'menu_complain') {
     return { replies: [ctaButton(TEXT.complain, 'Send Complaint', waLink(CONTACTS.complaints, 'Hello, I have a complaint.'))] };

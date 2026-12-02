@@ -6,9 +6,9 @@ const bot = (r) => ({ side: 'in', r });
 const scenes = [
   { name: '1-welcome-menu', title: '1. Client says hi: main menu (7 options)', chat: [user('Hi'), ...S({ text: 'hi' }).map(bot)] },
   { name: '2-umrah-packages', title: '2. Book Umrah Package: package list', chat: [user('Book Umrah Package'), ...S({ id: 'menu_umrah' }).map(bot)] },
-  { name: '3-package-details', title: '3. Package details + BOOK NOW!', chat: [user('10 December Package'), ...S({ id: 'umrah_dec10' }).map(bot)] },
+  { name: '3-package-details', title: '3. BOOK NOW! stays on the ads number', chat: [user('10 December Package'), ...S({ id: 'umrah_dec10' }).map(bot), user('BOOK NOW!'), ...S({ id: 'book_umrah_dec10' }).map(bot), { side: 'chair', text: 'Assalamu alaikum, let us complete your booking.' }] },
   { name: '4-ramadan-list', title: '4. Umrah Ramadan Package: list', chat: [user('Umrah Ramadan Package'), ...S({ id: 'menu_ramadan' }).map(bot)] },
-  { name: '5-ramadan-details', title: '5. Ramadan package details + BOOK NOW!', chat: [user('7 February Package'), ...S({ id: 'ramadan_feb7' }).map(bot)] },
+  { name: '5-ramadan-details', title: '5. Ramadan package + BOOK NOW!', chat: [user('7 February Package'), ...S({ id: 'ramadan_feb7' }).map(bot), user('BOOK NOW!'), ...S({ id: 'book_ramadan_feb7' }).map(bot)] },
   { name: '6-hajj', title: '6. Book Hajj Package: stays on the bot number', chat: [user('Book Hajj Package'), ...S({ id: 'menu_hajj' }).map(bot), { side: 'chair', text: 'Assalamu alaikum, how may we help with your 2028 Hajj deposit?' }] },
   { name: '7-complain', title: '7. Customer Complain: opens +2348131227047', chat: [user('Customer Complain'), ...S({ id: 'menu_complain' }).map(bot)] },
   { name: '8-support', title: '8. Customer Support: opens +2348131227047', chat: [user('Customer Support'), ...S({ id: 'menu_support' }).map(bot)] },
@@ -23,7 +23,8 @@ const render = (m) => {
   let h = `<div class="b in">${esc(r.body.text)}<i>10:02</i>`;
   if (r.type === 'list') {
     h += `</div><div class="sheet"><div class="st">${esc(r.action.button)}</div>` + r.action.sections[0].rows.map((x) => `<div class="row"><span>${esc(x.title)}</span>${x.description ? `<small>${esc(x.description)}</small>` : ''}<em></em></div>`).join('') + '</div>';
-  } else h += `<div class="cta">🔗 ${esc(r.action.parameters.display_text)}</div></div>`;
+  } else if (r.type === 'button') h += `<div class="cta">${esc(r.action.buttons[0].reply.title)}</div></div>`;
+  else h += `<div class="cta">🔗 ${esc(r.action.parameters.display_text)}</div></div>`;
   return h;
 };
 const html = `<!doctype html><meta charset=utf-8><style>

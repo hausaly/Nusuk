@@ -1,8 +1,8 @@
 // ============ EDIT THIS FILE: all your business content lives here ============
 // Phone numbers: digits only, with country code, no "+" (e.g. 2348012345678)
-// The Chairman answers on the bot's own number (Business app coexistence), so he has no entry here.
+// Only complaints and support are sent to a different number.
+// Ads number / bot / Chairman / bookings / Hajj deposit: all on +2349129083555 (the bot's own number, set by PHONE_NUMBER_ID).
 export const CONTACTS = {
-  bookings: process.env.BOOKINGS_NUMBER || '2348131227047',     // BOOK NOW! and Hajj deposit
   complaints: process.env.COMPLAINTS_NUMBER || '2348131227047', // Customer Complain
   support: process.env.SUPPORT_NUMBER || '2348131227047',       // Customer Support
 };
@@ -37,6 +37,7 @@ export const TEXT = {
   hajj: 'Sorry, all 2027 Hajj packages are sold out.\nDeposit for 2028 Hajj packages is open.\n\nPlease send us a message and our team will reply to you here shortly.\n\nType *menu* any time to see the options again.',
   complain: 'We are sorry for any inconvenience. Tap below to send your complaint to our team.',
   support: 'Tap below to chat with our customer support team.',
+  booked: (title) => `Thank you. Your booking request for the ${title} has been received.\n\nOur team will reply to you here shortly.\n\nType *menu* any time to see the options again.`,
   chairman: 'Thank you. Your message has been passed to the Chairman, who will reply to you here shortly. 🙏\n\nType *menu* any time to see the options again.',
   special: 'Thank you. Please type your special request now. The Chairman will reply to you here shortly. 🙏\n\nType *menu* any time to see the options again.',
 };

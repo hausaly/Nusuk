@@ -34,7 +34,7 @@ export const TEXT = {
   welcome: `Welcome to ${COMPANY} contact line!\n\nHow can I help you today? Please select from the options.`,
   pickUmrah: 'Please select your preferred Umrah package:',
   pickRamadan: 'Please select your preferred Umrah Ramadan package:',
-  hajj: 'Sorry All 2027 Hajj package sold out.\nDeposit for 2028 Hajj package is open',
+  hajj: 'Sorry, all 2027 Hajj packages are sold out.\nDeposit for 2028 Hajj packages is open.\n\nPlease send us a message and our team will reply to you here shortly.\n\nType *menu* any time to see the options again.',
   complain: 'We are sorry for any inconvenience. Tap below to send your complaint to our team.',
   support: 'Tap below to chat with our customer support team.',
   chairman: 'Thank you. Your message has been passed to the Chairman, who will reply to you here shortly. 🙏\n\nType *menu* any time to see the options again.',

@@ -28,8 +28,10 @@ test('ramadan option and details', () => {
   assert.ok(t.includes('*Economy:* ₦4,700,000') && t.includes('*Luxury:* ₦6,000,000') && t.includes('*Premium:* ₦11,000,000'));
 });
 
-test('hajj message', () => {
-  assert.equal(text(handle({ id: 'menu_hajj' }).replies[0]), 'Sorry All 2027 Hajj package sold out.\nDeposit for 2028 Hajj package is open');
+test('hajj: tidy message, stays on the bot number (bot pauses)', () => {
+  const r = handle({ id: 'menu_hajj' });
+  assert.equal(r.handover, true);
+  assert.match(r.replies[0], /^Sorry, all 2027 Hajj packages are sold out\.\nDeposit for 2028 Hajj packages is open\./);
 });
 
 test('complain and support go to +2348131227047', () => {

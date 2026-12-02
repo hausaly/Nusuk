@@ -9,7 +9,7 @@ const scenes = [
   { name: '3-package-details', title: '3. Package details + BOOK NOW!', chat: [user('10 December Package'), ...S({ id: 'umrah_dec10' }).map(bot)] },
   { name: '4-ramadan-list', title: '4. Umrah Ramadan Package: list', chat: [user('Umrah Ramadan Package'), ...S({ id: 'menu_ramadan' }).map(bot)] },
   { name: '5-ramadan-details', title: '5. Ramadan package details + BOOK NOW!', chat: [user('7 February Package'), ...S({ id: 'ramadan_feb7' }).map(bot)] },
-  { name: '6-hajj', title: '6. Book Hajj Package', chat: [user('Book Hajj Package'), ...S({ id: 'menu_hajj' }).map(bot)] },
+  { name: '6-hajj', title: '6. Book Hajj Package: stays on the bot number', chat: [user('Book Hajj Package'), ...S({ id: 'menu_hajj' }).map(bot), { side: 'chair', text: 'Assalamu alaikum, how may we help with your 2028 Hajj deposit?' }] },
   { name: '7-complain', title: '7. Customer Complain: opens +2348131227047', chat: [user('Customer Complain'), ...S({ id: 'menu_complain' }).map(bot)] },
   { name: '8-support', title: '8. Customer Support: opens +2348131227047', chat: [user('Customer Support'), ...S({ id: 'menu_support' }).map(bot)] },
   { name: '9-chairman', title: '9. Chairman / Special Requests: stays on the bot number', chat: [user('Speak with Chairman'), ...S({ id: 'menu_chairman' }).map(bot), { side: 'chair', text: 'Assalamu alaikum, how may I help you?' }] },

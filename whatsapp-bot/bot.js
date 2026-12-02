@@ -65,9 +65,8 @@ export function handle(msg) {
   if (id === 'menu_umrah') return { replies: [packageList(UMRAH_PACKAGES, TEXT.pickUmrah)] };
   if (id === 'menu_ramadan') return { replies: [packageList(RAMADAN_PACKAGES, TEXT.pickRamadan)] };
 
-  if (id === 'menu_hajj') {
-    return { replies: [ctaButton(TEXT.hajj, 'Chat with Bookings', waLink(CONTACTS.bookings, 'Hello, I want to make a deposit for the 2028 Hajj package.'))] };
-  }
+  // Hajj deposit is handled on the bot number by the team: show the message, then pause the bot.
+  if (id === 'menu_hajj') return { replies: [TEXT.hajj], handover: true };
 
   const pkg = all.find((p) => p.id === id);
   if (pkg) {

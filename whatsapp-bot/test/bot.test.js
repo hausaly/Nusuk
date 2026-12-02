@@ -16,7 +16,7 @@ test('menu: 7 options in order, no emoji in welcome', () => {
 test('umrah list has 6 packages; details use the new layout', () => {
   assert.equal(rows(handle({ id: 'menu_umrah' }).replies[0]).length, 6);
   const t = text(handle({ id: 'umrah_dec10' }).replies[0]);
-  assert.ok(t.includes('🛫 Departure: 10 December, 2026\n🛬 Return: 2 January, 2027\nPackage Category:\n✈️ Abuja, Kano, Lagos\n   Economy: ₦2,700,000\n   Luxury: ₦3,000,000\n   Premium: ₦6,000,000'));
+  assert.ok(t.includes('🛫 *Departure:* 10 December, 2026\n🛬 *Return:* 2 January, 2027\n\n*Package Category:*\n\n✈️ Abuja, Kano, Lagos\n▪️ *Economy:* ₦2,700,000\n▪️ *Luxury:* ₦3,000,000\n▪️ *Premium:* ₦6,000,000'));
   assert.match(url(handle({ id: 'umrah_dec10' }).replies[0]), /^https:\/\/wa\.me\/2348131227047/);
 });
 
@@ -24,8 +24,8 @@ test('ramadan option and details', () => {
   const list = handle({ id: 'menu_ramadan' }).replies[0];
   assert.deepEqual(rows(list).map((x) => [x.title, x.description]), [['7 February Package', '7 February, 2027 - 20 March, 2027']]);
   const t = text(handle({ id: 'ramadan_feb7' }).replies[0]);
-  assert.ok(t.includes('Departure: 7 February, 2027') && t.includes('Return: 20 March, 2027'));
-  assert.ok(t.includes('Economy: ₦4,700,000') && t.includes('Luxury: ₦6,000,000') && t.includes('Premium: ₦11,000,000'));
+  assert.ok(t.includes('*Departure:* 7 February, 2027') && t.includes('*Return:* 20 March, 2027'));
+  assert.ok(t.includes('*Economy:* ₦4,700,000') && t.includes('*Luxury:* ₦6,000,000') && t.includes('*Premium:* ₦11,000,000'));
 });
 
 test('hajj message', () => {

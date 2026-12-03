@@ -26,7 +26,16 @@ test('umrah list has 6 packages; details use the new layout; BOOK NOW stays on t
 
 test('ramadan option and details', () => {
   const list = handle({ id: 'menu_ramadan' }).replies[0];
-  assert.deepEqual(rows(list).map((x) => [x.title, x.description]), [['7 February Package', '7 February, 2027 - 20 March, 2027']]);
+  assert.deepEqual(rows(list).map((x) => [x.title, x.description]), [
+    ['7 February Package', '7 February, 2027 - 20 March, 2027'],
+    ['16 February Package', '16 February, 2027 - 15 March, 2027'],
+    ['17 February Package', '17 February, 2027 - 13 March, 2027'],
+    ['18 February Package', '18 February, 2027 - 14 March, 2027'],
+  ]);
+  for (const id of ['ramadan_feb16', 'ramadan_feb17', 'ramadan_feb18']) {
+    const d = text(handle({ id }).replies[0]);
+    assert.ok(d.includes('*Economy:* ₦4,700,000') && d.includes('*Premium:* ₦11,000,000'));
+  }
   const t = text(handle({ id: 'ramadan_feb7' }).replies[0]);
   assert.ok(t.includes('*Departure:* 7 February, 2027') && t.includes('*Return:* 20 March, 2027'));
   assert.ok(t.includes('*Economy:* ₦4,700,000') && t.includes('*Luxury:* ₦6,000,000') && t.includes('*Premium:* ₦11,000,000'));

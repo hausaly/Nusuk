@@ -28,6 +28,9 @@ export const UMRAH_PACKAGES = [
 
 export const RAMADAN_PACKAGES = [
   pkg('ramadan_feb7', '7 February Package', '7 February, 2027', '20 March, 2027', RAMADAN_PRICES),
+  pkg('ramadan_feb16', '16 February Package', '16 February, 2027', '15 March, 2027', RAMADAN_PRICES),
+  pkg('ramadan_feb17', '17 February Package', '17 February, 2027', '13 March, 2027', RAMADAN_PRICES),
+  pkg('ramadan_feb18', '18 February Package', '18 February, 2027', '14 March, 2027', RAMADAN_PRICES),
 ];
 
 export const TEXT = {

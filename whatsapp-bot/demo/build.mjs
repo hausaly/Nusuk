@@ -6,13 +6,13 @@ const bot = (r) => ({ side: 'in', r });
 const scenes = [
   { name: '1-welcome-menu', title: '1. Client says hi: main menu (7 options)', chat: [user('Hi'), ...S({ text: 'hi' }).map(bot)] },
   { name: '2-umrah-packages', title: '2. Book Umrah Package: package list', chat: [user('Book Umrah Package'), ...S({ id: 'menu_umrah' }).map(bot)] },
-  { name: '3-package-details', title: '3. BOOK NOW! stays on the ads number', chat: [user('10 December Package'), ...S({ id: 'umrah_dec10' }).map(bot), user('BOOK NOW!'), ...S({ id: 'book_umrah_dec10' }).map(bot), { side: 'chair', text: 'Assalamu alaikum, let us complete your booking.' }] },
+  { name: '3-package-details', title: '3. Package details + BOOK NOW! (opens +2348035378973)', chat: [user('10 December Package'), ...S({ id: 'umrah_dec10' }).map(bot)] },
   { name: '4-ramadan-list', title: '4. Umrah Ramadan Package: list', chat: [user('Umrah Ramadan Package'), ...S({ id: 'menu_ramadan' }).map(bot)] },
-  { name: '5-ramadan-details', title: '5. Ramadan package + BOOK NOW!', chat: [user('16 February Package'), ...S({ id: 'ramadan_feb16' }).map(bot), user('BOOK NOW!'), ...S({ id: 'book_ramadan_feb16' }).map(bot)] },
-  { name: '6-hajj', title: '6. Book Hajj Package: stays on the bot number', chat: [user('Book Hajj Package'), ...S({ id: 'menu_hajj' }).map(bot), { side: 'chair', text: 'Assalamu alaikum, how may we help with your 2028 Hajj deposit?' }] },
+  { name: '5-ramadan-details', title: '5. Ramadan package + BOOK NOW!', chat: [user('16 February Package'), ...S({ id: 'ramadan_feb16' }).map(bot)] },
+  { name: '6-hajj', title: '6. Book Hajj Package (deposit opens +2348035378973)', chat: [user('Book Hajj Package'), ...S({ id: 'menu_hajj' }).map(bot)] },
   { name: '7-complain', title: '7. Customer Complain: opens +2348131227047', chat: [user('Customer Complain'), ...S({ id: 'menu_complain' }).map(bot)] },
   { name: '8-support', title: '8. Customer Support: opens +2348131227047', chat: [user('Customer Support'), ...S({ id: 'menu_support' }).map(bot)] },
-  { name: '9-chairman', title: '9. Chairman / Special Requests: stays on the bot number', chat: [user('Speak with Chairman'), ...S({ id: 'menu_chairman' }).map(bot), { side: 'chair', text: 'Assalamu alaikum, how may I help you?' }] },
+  { name: '9-chairman', title: '9. Speak with Chairman (opens +2348035378973)', chat: [user('Speak with Chairman'), ...S({ id: 'menu_chairman' }).map(bot)] },
 ];
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/\*(.+?)\*/g, '<b>$1</b>').replace(/\n/g, '<br>');
 const render = (m) => {

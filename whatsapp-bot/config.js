@@ -1,8 +1,10 @@
 // ============ EDIT THIS FILE: all your business content lives here ============
 // Phone numbers: digits only, with country code, no "+" (e.g. 2348012345678)
 // Only complaints and support are sent to a different number.
-// Ads number / bot / Chairman / bookings / Hajj deposit: all on +2349129083555 (the bot's own number, set by PHONE_NUMBER_ID).
+// Phone numbers are fixed here (digits only, country code, no "+"). The bot itself runs on +2349129083555 (set by PHONE_NUMBER_ID).
 export const CONTACTS = {
+  chairman: process.env.CHAIRMAN_NUMBER || '2348035378973',     // Speak with Chairman, Special Requests, BOOK NOW!, Hajj deposit
+  bookings: process.env.BOOKINGS_NUMBER || '2348035378973',
   complaints: process.env.COMPLAINTS_NUMBER || '2348131227047', // Customer Complain
   support: process.env.SUPPORT_NUMBER || '2348131227047',       // Customer Support
 };
@@ -37,10 +39,9 @@ export const TEXT = {
   welcome: `Welcome to ${COMPANY} contact line!\n\nHow can I help you today? Please select from the options.`,
   pickUmrah: 'Please select your preferred Umrah package:',
   pickRamadan: 'Please select your preferred Umrah Ramadan package:',
-  hajj: 'Sorry, all 2027 Hajj packages are sold out.\nDeposit for 2028 Hajj packages is open.\n\nPlease send us a message and our team will reply to you here shortly.\n\nType *menu* any time to see the options again.',
+  hajj: 'Sorry, all 2027 Hajj packages are sold out.\nDeposit for 2028 Hajj packages is open.',
   complain: 'We are sorry for any inconvenience. Tap below to send your complaint to our team.',
   support: 'Tap below to chat with our customer support team.',
-  booked: (title) => `Thank you. Your booking request for the ${title} has been received.\n\nOur team will reply to you here shortly.\n\nType *menu* any time to see the options again.`,
-  chairman: 'Thank you. Your message has been passed to the Chairman, who will reply to you here shortly. 🙏\n\nType *menu* any time to see the options again.',
-  special: 'Thank you. Please type your special request now. The Chairman will reply to you here shortly. 🙏\n\nType *menu* any time to see the options again.',
+  chairman: 'Tap below to chat directly with the Chairman. 🙏',
+  special: 'Tap below to send your special request to the Chairman. 🙏',
 };

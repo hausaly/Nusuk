@@ -42,13 +42,6 @@ const ctaButton = (body, label, url) => ({
   action: { name: 'cta_url', parameters: { display_text: cut(label, 20), url } },
 });
 
-// One reply button: tapping it sends the button id back to the bot (the booking stays on this number)
-const replyButton = (body, label, id) => ({
-  type: 'button',
-  body: { text: body },
-  action: { buttons: [{ type: 'reply', reply: { id, title: cut(label, 20) } }] },
-});
-
 function packageDetails(p) {
   const tiers = Object.entries(p.prices).map(([t, v]) => `▪️ *${t}:* ${v}`).join('\n');
   return (
@@ -62,8 +55,8 @@ function packageDetails(p) {
 }
 
 /**
- * Pure function: (incoming message) -> { replies: [interactive|text], handover?: boolean }
- * handover = the bot goes quiet for this client so the team can reply from the phone.
+ * Pure function: (incoming message) -> { replies: [interactive|text] }
+ * Every handover is a tap-to-chat button that opens a WhatsApp chat with a person (the bot number is API-only).
  */
 export function handle(msg) {
   const id = msg.id || '';
@@ -72,15 +65,14 @@ export function handle(msg) {
   if (id === 'menu_umrah') return { replies: [packageList(UMRAH_PACKAGES, TEXT.pickUmrah)] };
   if (id === 'menu_ramadan') return { replies: [packageList(RAMADAN_PACKAGES, TEXT.pickRamadan)] };
 
-  // Hajj deposit is handled on the bot number by the team: show the message, then pause the bot.
-  if (id === 'menu_hajj') return { replies: [TEXT.hajj], handover: true };
+  if (id === 'menu_hajj') {
+    return { replies: [ctaButton(TEXT.hajj, 'Chat with Bookings', waLink(CONTACTS.bookings, 'Hello, I want to make a deposit for the 2028 Hajj package.'))] };
+  }
 
   const pkg = all.find((p) => p.id === id);
-  if (pkg) return { replies: [replyButton(packageDetails(pkg), 'BOOK NOW!', `book_${pkg.id}`)] };
-
-  // BOOK NOW! pressed: the team completes the booking on this number, so confirm and pause the bot
-  const booked = all.find((p) => id === `book_${p.id}`);
-  if (booked) return { replies: [TEXT.booked(booked.title)], handover: true };
+  if (pkg) {
+    return { replies: [ctaButton(packageDetails(pkg), 'BOOK NOW!', waLink(CONTACTS.bookings, `Hello, I want to book the ${pkg.title}.`))] };
+  }
 
   if (id === 'menu_complain') {
     return { replies: [ctaButton(TEXT.complain, 'Send Complaint', waLink(CONTACTS.complaints, 'Hello, I have a complaint.'))] };
@@ -89,9 +81,11 @@ export function handle(msg) {
     return { replies: [ctaButton(TEXT.support, 'Chat with Support', waLink(CONTACTS.support, 'Hello, I need customer support.'))] };
   }
 
-  // Chairman answers from the bot's own number: confirm, then pause the bot for this client.
-  if (id === 'menu_chairman' || id === 'menu_special') {
-    return { replies: [id === 'menu_chairman' ? TEXT.chairman : TEXT.special], handover: true };
+  if (id === 'menu_chairman') {
+    return { replies: [ctaButton(TEXT.chairman, 'Chat with Chairman', waLink(CONTACTS.chairman, 'Hello, I would like to speak with the Chairman.'))] };
+  }
+  if (id === 'menu_special') {
+    return { replies: [ctaButton(TEXT.special, 'Send Request', waLink(CONTACTS.chairman, 'Hello, I have a special request.'))] };
   }
 
   // Any other text (hi, hello, menu, ...) shows the main menu

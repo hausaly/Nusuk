@@ -13,15 +13,12 @@ test('menu: 7 options in order, no emoji in welcome', () => {
   for (const x of rows(r)) assert.ok(x.title.length <= 24 && (x.description || '').length <= 72);
 });
 
-test('umrah list has 6 packages; details use the new layout; BOOK NOW stays on this number', () => {
+test('umrah list has 6 packages; details layout; BOOK NOW opens the Chairman/bookings number', () => {
   assert.equal(rows(handle({ id: 'menu_umrah' }).replies[0]).length, 6);
-  const t = text(handle({ id: 'umrah_dec10' }).replies[0]);
-  assert.ok(t.includes('🛫 *Departure:* 10 December, 2026\n🛬 *Return:* 2 January, 2027\n\n*Package Category:*\n\n✈️ Abuja, Kano, Lagos\n▪️ *Economy:* ₦2,700,000\n▪️ *Luxury:* ₦3,000,000\n▪️ *Premium:* ₦6,000,000'));
-  const btn = handle({ id: 'umrah_dec10' }).replies[0];
-  assert.equal(btn.action.buttons[0].reply.title, 'BOOK NOW!');
-  const done = handle({ id: btn.action.buttons[0].reply.id });
-  assert.equal(done.handover, true);
-  assert.match(done.replies[0], /10 December Package has been received/);
+  const r = handle({ id: 'umrah_dec10' }).replies[0];
+  assert.ok(text(r).includes('🛫 *Departure:* 10 December, 2026\n🛬 *Return:* 2 January, 2027\n\n*Package Category:*\n\n✈️ Abuja, Kano, Lagos\n▪️ *Economy:* ₦2,700,000\n▪️ *Luxury:* ₦3,000,000\n▪️ *Premium:* ₦6,000,000'));
+  assert.equal(r.action.parameters.display_text, 'BOOK NOW!');
+  assert.match(url(r), /^https:\/\/wa\.me\/2348035378973/);
 });
 
 test('ramadan option and details', () => {
@@ -41,19 +38,16 @@ test('ramadan option and details', () => {
   assert.ok(t.includes('*Economy:* ₦4,700,000') && t.includes('*Luxury:* ₦6,000,000') && t.includes('*Premium:* ₦11,000,000'));
 });
 
-test('hajj: tidy message, stays on the bot number (bot pauses)', () => {
-  const r = handle({ id: 'menu_hajj' });
-  assert.equal(r.handover, true);
-  assert.match(r.replies[0], /^Sorry, all 2027 Hajj packages are sold out\.\nDeposit for 2028 Hajj packages is open\./);
+test('hajj: tidy message, deposit button opens +2348035378973', () => {
+  const r = handle({ id: 'menu_hajj' }).replies[0];
+  assert.match(text(r), /^Sorry, all 2027 Hajj packages are sold out\.\nDeposit for 2028 Hajj packages is open\./);
+  assert.match(url(r), /^https:\/\/wa\.me\/2348035378973/);
 });
 
-test('complain and support go to +2348131227047', () => {
+test('complain and support open +2348131227047', () => {
   for (const id of ['menu_complain', 'menu_support']) assert.match(url(handle({ id }).replies[0]), /^https:\/\/wa\.me\/2348131227047/);
 });
 
-test('chairman + special pause the bot and stay on the bot number', () => {
-  for (const id of ['menu_chairman', 'menu_special']) {
-    const r = handle({ id });
-    assert.equal(r.handover, true); assert.equal(typeof r.replies[0], 'string');
-  }
+test('chairman and special requests open +2348035378973', () => {
+  for (const id of ['menu_chairman', 'menu_special']) assert.match(url(handle({ id }).replies[0]), /^https:\/\/wa\.me\/2348035378973/);
 });

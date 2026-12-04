@@ -13,7 +13,7 @@ const mainMenu = () => ({
       rows: [
         { id: 'menu_umrah', title: 'Book Umrah Package' },
         // WhatsApp row titles are limited to 24 characters, so the full name goes in the description
-        { id: 'menu_ramadan', title: 'Umrah Ramadan Package', description: 'Book Umrah Ramadan Package' },
+        { id: 'menu_ramadan', title: 'Umrah Ramadan Package' },
         { id: 'menu_hajj', title: 'Book Hajj Package' },
         { id: 'menu_special', title: 'Special Requests' },
         { id: 'menu_complain', title: 'Customer Complain' },

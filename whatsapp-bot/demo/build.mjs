@@ -7,6 +7,7 @@ const scenes = [
   { name: '1-welcome-menu', title: '1. Client says hi: main menu (7 options)', chat: [user('Hi'), ...S({ text: 'hi' }).map(bot)] },
   { name: '2-umrah-packages', title: '2. Book Umrah Package: package list', chat: [user('Book Umrah Package'), ...S({ id: 'menu_umrah' }).map(bot)] },
   { name: '3-package-details', title: '3. Package details + BOOK NOW! (opens +2348035378973)', chat: [user('10 December Package'), ...S({ id: 'umrah_dec10' }).map(bot)] },
+  { name: '3b-egyptair-details', title: '3b. Egypt Air package (Kano only)', chat: [user('16 December Package'), ...S({ id: 'umrah_dec16' }).map(bot)] },
   { name: '4-ramadan-list', title: '4. Umrah Ramadan Package: list', chat: [user('Umrah Ramadan Package'), ...S({ id: 'menu_ramadan' }).map(bot)] },
   { name: '5-ramadan-details', title: '5. Ramadan package + BOOK NOW!', chat: [user('16 February Package'), ...S({ id: 'ramadan_feb16' }).map(bot)] },
   { name: '6-hajj', title: '6. Book Hajj Package (deposit opens +2348035378973)', chat: [user('Book Hajj Package'), ...S({ id: 'menu_hajj' }).map(bot)] },

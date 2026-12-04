@@ -31,7 +31,7 @@ const packageList = (packages, body) => ({
     button: 'Select package',
     sections: [{
       title: 'Packages',
-      rows: packages.map((p) => ({ id: p.id, title: cut(p.title, 24), description: cut(`${p.departure} - ${p.arrival}`, 72) })),
+      rows: packages.map((p) => ({ id: p.id, title: cut(p.title, 24), description: cut(`${p.departure} - ${p.arrival}${p.airline ? ` | ${p.airline}` : ''}`, 72) })),
     }],
   },
 });
@@ -48,6 +48,7 @@ function packageDetails(p) {
     `*${p.title}*\n\n` +
     `🛫 *Departure:* ${p.departure}\n` +
     `🛬 *Return:* ${p.arrival}\n\n` +
+    (p.airline ? `*Airline:* ${p.airline}\n\n` : '') +
     `*Package Category:*\n\n` +
     `✈️ ${p.airports.join(', ')}\n` +
     tiers

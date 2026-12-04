@@ -13,8 +13,8 @@ test('menu: 7 options in order, no emoji in welcome', () => {
   for (const x of rows(r)) assert.ok(x.title.length <= 24 && (x.description || '').length <= 72);
 });
 
-test('umrah list has 6 packages; details layout; BOOK NOW opens the Chairman/bookings number', () => {
-  assert.equal(rows(handle({ id: 'menu_umrah' }).replies[0]).length, 6);
+test('umrah list has 9 packages; details layout; BOOK NOW opens the Chairman/bookings number', () => {
+  assert.equal(rows(handle({ id: 'menu_umrah' }).replies[0]).length, 9);
   const r = handle({ id: 'umrah_dec10' }).replies[0];
   assert.ok(text(r).includes('🛫 *Departure:* 10 December, 2026\n🛬 *Return:* 2 January, 2027\n\n*Package Category:*\n\n✈️ Abuja, Kano, Lagos\n▪️ *Economy:* ₦2,700,000\n▪️ *Luxury:* ₦3,000,000\n▪️ *Premium:* ₦6,000,000'));
   assert.equal(r.action.parameters.display_text, 'BOOK NOW!');
@@ -50,4 +50,16 @@ test('complain and support open +2348131227047', () => {
 
 test('chairman and special requests open +2348035378973', () => {
   for (const id of ['menu_chairman', 'menu_special']) assert.match(url(handle({ id }).replies[0]), /^https:\/\/wa\.me\/2348035378973/);
+});
+
+test('Egypt Air packages: Kano only, Economy and Luxury, airline shown', () => {
+  const expected = { umrah_dec16: ['16 December, 2026', '30 December, 2026'], umrah_dec17: ['17 December, 2026', '31 December, 2026'], umrah_dec22: ['22 December, 2026', '5 January, 2027'] };
+  for (const [id, [dep, ret]] of Object.entries(expected)) {
+    const t = text(handle({ id }).replies[0]);
+    assert.ok(t.includes(`🛫 *Departure:* ${dep}\n🛬 *Return:* ${ret}\n\n*Airline:* Egypt Air\n\n*Package Category:*\n\n✈️ Kano\n▪️ *Economy:* ₦2,700,000\n▪️ *Luxury:* ₦3,000,000`));
+    assert.doesNotMatch(t, /Premium|Abuja|Lagos/);
+  }
+  const list = rows(handle({ id: 'menu_umrah' }).replies[0]);
+  assert.equal(list.find((x) => x.id === 'umrah_dec16').description, '16 December, 2026 - 30 December, 2026 | Egypt Air');
+  for (const x of list) assert.ok(x.title.length <= 24 && x.description.length <= 72);
 });

@@ -1,4 +1,5 @@
-import { CONTACTS, UMRAH_PACKAGES, RAMADAN_PACKAGES, TEXT } from './config.js';
+import { CONTACTS, TEXT } from './config.js';
+import { getPackages } from './packages.js';
 
 const waLink = (num, msg) => `https://wa.me/${num}?text=${encodeURIComponent(msg)}`;
 const cut = (s, n) => (s.length > n ? s.slice(0, n - 1) + '…' : s);
@@ -61,10 +62,12 @@ function packageDetails(p) {
  */
 export function handle(msg) {
   const id = msg.id || '';
-  const all = [...UMRAH_PACKAGES, ...RAMADAN_PACKAGES];
+  const { umrah, ramadan } = getPackages();
+  const all = [...umrah, ...ramadan];
+  const noneOpen = () => ctaButton('No packages are open in this category right now. Tap below to ask our Bookings team.', 'Chat with Bookings', waLink(CONTACTS.bookings, 'Hello, I would like to know about upcoming packages.'));
 
-  if (id === 'menu_umrah') return { replies: [packageList(UMRAH_PACKAGES, TEXT.pickUmrah)] };
-  if (id === 'menu_ramadan') return { replies: [packageList(RAMADAN_PACKAGES, TEXT.pickRamadan)] };
+  if (id === 'menu_umrah') return { replies: [umrah.length ? packageList(umrah, TEXT.pickUmrah) : noneOpen()] };
+  if (id === 'menu_ramadan') return { replies: [ramadan.length ? packageList(ramadan, TEXT.pickRamadan) : noneOpen()] };
 
   if (id === 'menu_hajj') {
     return { replies: [ctaButton(TEXT.hajj, 'Chat with Bookings', waLink(CONTACTS.bookings, 'Hello, I want to make a deposit for the 2028 Hajj package.'))] };

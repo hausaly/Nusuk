@@ -1,0 +1,13 @@
+Type,Title,Departure,Return,Airline,Airports,Economy,Luxury,Premium,Show
+Umrah,16 December Package,"16 December, 2026","30 December, 2026",Egypt Air,Kano,"₦2,700,000","₦3,000,000",,Yes
+Umrah,17 December Package,"17 December, 2026","31 December, 2026",Egypt Air,Kano,"₦2,700,000","₦3,000,000",,Yes
+Umrah,19 December Package,"19 December, 2026","2 January, 2027",,,"₦2,700,000","₦3,000,000","₦6,000,000",Yes
+Umrah,20 December Package,"20 December, 2026","3 January, 2027",,,"₦2,700,000","₦3,000,000","₦6,000,000",Yes
+Umrah,22 December Package,"22 December, 2026","5 January, 2027",Egypt Air,Kano,"₦2,700,000","₦3,000,000",,Yes
+Umrah,24 December Package,"24 December, 2026","2 January, 2027",,,"₦2,700,000","₦3,000,000","₦6,000,000",Yes
+Umrah,5 January Package,"5 January, 2027","19 January, 2027",,,"₦2,700,000","₦3,000,000","₦6,000,000",Yes
+Umrah,19 January Package,"19 January, 2027","2 February, 2027",,,"₦2,700,000","₦3,000,000","₦6,000,000",Yes
+Ramadan,7 February Package,"7 February, 2027","20 March, 2027",,,"₦4,700,000","₦6,000,000","₦11,000,000",Yes
+Ramadan,16 February Package,"16 February, 2027","15 March, 2027",,,"₦4,700,000","₦6,000,000","₦11,000,000",Yes
+Ramadan,17 February Package,"17 February, 2027","13 March, 2027",,,"₦4,700,000","₦6,000,000","₦11,000,000",Yes
+Ramadan,18 February Package,"18 February, 2027","14 March, 2027",,,"₦4,700,000","₦6,000,000","₦11,000,000",Yes

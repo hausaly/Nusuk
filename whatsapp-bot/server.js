@@ -1,6 +1,7 @@
 import http from 'node:http';
 import crypto from 'node:crypto';
 import { handle } from './bot.js';
+import { startSheetRefresh } from './packages.js';
 import { PRIVACY_HTML, DELETION_HTML } from './privacy.js';
 
 // Clients handed to the Chairman: bot stays silent so it doesn't interrupt (resets on restart)
@@ -68,3 +69,4 @@ http.createServer((req, res) => {
     } catch (err) { console.error(err); }
   });
 }).listen(PORT, () => console.log('Bot listening on', PORT));
+startSheetRefresh(process.env.PACKAGES_SHEET_URL);

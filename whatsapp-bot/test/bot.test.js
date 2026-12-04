@@ -13,10 +13,10 @@ test('menu: 7 options in order, no emoji in welcome', () => {
   for (const x of rows(r)) assert.ok(x.title.length <= 24 && (x.description || '').length <= 72);
 });
 
-test('umrah list has 9 packages; details layout; BOOK NOW opens the Chairman/bookings number', () => {
-  assert.equal(rows(handle({ id: 'menu_umrah' }).replies[0]).length, 9);
-  const r = handle({ id: 'umrah_dec10' }).replies[0];
-  assert.ok(text(r).includes('🛫 *Departure:* 10 December, 2026\n🛬 *Return:* 2 January, 2027\n\n*Package Category:*\n\n✈️ Abuja, Kano, Lagos\n▪️ *Economy:* ₦2,700,000\n▪️ *Luxury:* ₦3,000,000\n▪️ *Premium:* ₦6,000,000'));
+test('umrah list has 8 packages; details layout; BOOK NOW opens the Chairman/bookings number', () => {
+  assert.equal(rows(handle({ id: 'menu_umrah' }).replies[0]).length, 8);
+  const r = handle({ id: 'umrah_dec19' }).replies[0];
+  assert.ok(text(r).includes('🛫 *Departure:* 19 December, 2026\n🛬 *Return:* 2 January, 2027\n\n*Package Category:*\n\n✈️ Abuja, Kano, Lagos\n▪️ *Economy:* ₦2,700,000\n▪️ *Luxury:* ₦3,000,000\n▪️ *Premium:* ₦6,000,000'));
   assert.equal(r.action.parameters.display_text, 'BOOK NOW!');
   assert.match(url(r), /^https:\/\/wa\.me\/2348035378973/);
 });

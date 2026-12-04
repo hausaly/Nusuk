@@ -23,7 +23,6 @@ const EGYPT_AIR_PRICES = { Economy: '₦2,700,000', Luxury: '₦3,000,000' };
 // WhatsApp limits: row title <= 24 chars, description <= 72 chars, max 10 rows per list.
 // 08 December is SOLD OUT on the flyer, so it is not listed.
 export const UMRAH_PACKAGES = [
-  pkg('umrah_dec10', '10 December Package', '10 December, 2026', '2 January, 2027', REGULAR_PRICES),
   pkg('umrah_dec16', '16 December Package', '16 December, 2026', '30 December, 2026', EGYPT_AIR_PRICES, EGYPT_AIR),
   pkg('umrah_dec17', '17 December Package', '17 December, 2026', '31 December, 2026', EGYPT_AIR_PRICES, EGYPT_AIR),
   pkg('umrah_dec19', '19 December Package', '19 December, 2026', '2 January, 2027', REGULAR_PRICES),

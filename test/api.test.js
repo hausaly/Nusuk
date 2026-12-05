@@ -38,6 +38,9 @@ const login = async (email = 'boss@example.com', password = 'correct-horse-batte
   return { r, cookie: (r.headers.get('set-cookie') || '').split(';')[0] };
 };
 
+const dayStr = n => { const d = new Date(Date.now() + n * 86400000); return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Lagos' }).format(d); };
+const hotelRow = (o = {}) => ({ name: 'Test Hotel', city: 'Makkah', address: 'Ajyad Rd', distanceM: 300, stars: 4, roomType: 'Double Room', capacity: 3, facilities: 'Wi-Fi, Breakfast', cost: 100, currency: 'SAR', markupPct: 10, markupFixed: 1000, ...o });
+
 test('static site and security headers', async () => {
   const r = await call('GET', '/');
   assert.equal(r.status, 200);
@@ -176,6 +179,34 @@ test('guide area: guide logs in, sees only their own bookings, accepts or declin
   for (const o of [o1, o2]) await call('DELETE', `/api/admin/special-offers/mutawef/${o.id}`, null, cookie);
 });
 
+test('hotel provider is visible to admin and staff only (not guides, not customers)', async () => {
+  const hr = await call('POST', '/api/admin/hotels', hotelRow({ name: 'Staff Provider Hotel', cost: 30000, currency: 'NGN', provider: 'Laith' }), cookie);
+  assert.equal(hr.status, 200);
+  const s = { city: hr.body.city, checkIn: dayStr(60), checkOut: dayStr(62), adults: 2, children: 0, rooms: 1 };
+  const o = await call('POST', '/api/orders/hotel', { ...s, hotelId: hr.body.id, payMode: 'later', customer: { fullName: 'Vis Tester', phone: '+2348031112222', email: 'v@t.ng', country: 'Nigeria', gender: 'Male' } });
+  assert.equal(o.status, 200);
+  const mkS = await call('POST', '/api/admin/users', { name: 'Prov Staff', email: 'provstaff@example.com', role: 'staff', password: 'a-long-password' }, cookie);
+  assert.equal(mkS.status, 200, JSON.stringify(mkS.body));
+  const mkG = await call('POST', '/api/admin/users', { name: 'Prov Guide', email: 'provguide@example.com', role: 'guide', password: 'guide-password-123' }, cookie);
+  assert.equal(mkG.status, 200, JSON.stringify(mkG.body));
+  const staff = await login('provstaff@example.com', 'a-long-password'), guide = await login('provguide@example.com', 'guide-password-123');
+  assert.equal(staff.r.status, 200, 'staff login ' + staff.r.status + JSON.stringify(staff.r.body)); assert.equal(guide.r.status, 200, 'guide login');
+  // staff see it in both the hotel list and the orders
+  assert.equal((await call('GET', '/api/admin/hotels', null, staff.cookie)).body.items.find(h => h.id === hr.body.id).provider, 'Laith');
+  assert.equal((await call('GET', '/api/admin/orders', null, staff.cookie)).body.items.find(x => x.bookingId === o.body.bookingId).hotelProvider, 'Laith');
+  // guides and anonymous visitors are refused
+  for (const c of [guide.cookie, undefined]) for (const url of ['/api/admin/hotels', '/api/admin/orders']) assert.ok([401, 403].includes((await call('GET', url, null, c)).status), url);
+  // customer-facing responses never contain it
+  const slip = await call('GET', `/api/orders/${o.body.bookingId}/slip?t=${encodeURIComponent(o.body.token)}`);
+  assert.ok(!JSON.stringify(slip.body).includes('Laith'));
+  assert.ok(!JSON.stringify((await call('GET', '/api/hotels/search?' + new URLSearchParams(s))).body).includes('Laith'));
+  assert.ok(!JSON.stringify((await call('GET', '/api/hotels/featured')).body).includes('Laith'));
+  // leave no trace for the tests that follow
+  const adm = (await call('GET', '/api/admin/orders', null, cookie)).body.items.find(x => x.bookingId === o.body.bookingId);
+  await call('DELETE', '/api/admin/orders/' + adm.id, null, cookie); await call('DELETE', '/api/admin/hotels/' + hr.body.id, null, cookie);
+  for (const u of (await call('GET', '/api/admin/users', null, cookie)).body.items.filter(x => /^prov(staff|guide)@/.test(x.email))) await call('DELETE', '/api/admin/users/' + u.id, null, cookie);
+});
+
 test('login is rate limited', async () => {
   let last;
   for (let i = 0; i < 25; i++) last = (await login('boss@example.com', 'bad' + i)).r.status;
@@ -203,8 +234,6 @@ test('works when mounted under BASE_PATH', async () => {
 });
 
 // ================= DIY booking =================
-const dayStr = n => { const d = new Date(Date.now() + n * 86400000); return new Intl.DateTimeFormat('en-CA', { timeZone: 'Africa/Lagos' }).format(d); };
-const hotelRow = (o = {}) => ({ name: 'Test Hotel', city: 'Makkah', address: 'Ajyad Rd', distanceM: 300, stars: 4, roomType: 'Double Room', capacity: 3, facilities: 'Wi-Fi, Breakfast', cost: 100, currency: 'SAR', markupPct: 10, markupFixed: 1000, ...o });
 let hotelId;
 
 test('hotel inventory: CRUD, validation and pricing', async () => {
@@ -717,4 +746,29 @@ test('hotel inventory stats: live properties per city, closed properties, bookab
   await call('PUT', '/api/admin/hotels/' + a.body.id, { active: false }, cookie);              // one room off, property still live
   s = (await call('GET', '/api/admin/hotels', null, cookie)).body.stats;
   assert.equal(s.madinah, base.madinah + 1); assert.equal(s.rooms, base.rooms + 1);
+});
+
+test('hotel provider: saved per hotel, in the Excel export/import, copied to the order for staff only', async () => {
+  const hr = await call('POST', '/api/admin/hotels', hotelRow({ name: 'Provider Test Hotel', cost: 30000, currency: 'NGN', provider: ' Maysan ' }), cookie);
+  assert.equal(hr.status, 200); assert.equal(hr.body.provider, 'Maysan');
+  const { records } = await import('../server/db.js');
+  const { parseRatesFile, upsertHotels, inventoryXlsx, TEMPLATE_COLUMNS } = await import('../server/hotels.js');
+  const { writeXlsx } = await import('../server/xlsx.js');
+  assert.ok(TEMPLATE_COLUMNS.includes('provider'));
+  // export contains the provider column and round-trips
+  const back = parseRatesFile(inventoryXlsx(), 'x.xlsx', { markupPct: 0, markupFixed: 0 });
+  assert.ok(back.cols.has('provider')); assert.equal(back.rows.find(r => r.name === 'Provider Test Hotel').provider, 'Maysan');
+  // a lean sheet without a provider column leaves it alone; with the column it updates
+  const lean = (extra = {}) => parseRatesFile(writeXlsx([['hotel_name', 'city', 'room_type', 'rate_per_night', 'currency', 'capacity', ...Object.keys(extra)], ['Provider Test Hotel', hr.body.city, hr.body.roomType, 30000, 'NGN', hr.body.capacity, ...Object.values(extra)]]), 'l.xlsx', { markupPct: hr.body.markupPct, markupFixed: hr.body.markupFixed });
+  let p = lean(); upsertHotels(p.rows, p.cols); assert.equal(records.get('hotels', hr.body.id).provider, 'Maysan');
+  p = lean({ provider: 'Laith' }); upsertHotels(p.rows, p.cols); assert.equal(records.get('hotels', hr.body.id).provider, 'Laith');
+  // the order keeps the provider for staff; the customer's slip never shows it
+  const s = { city: hr.body.city, checkIn: dayStr(50), checkOut: dayStr(52), adults: 2, children: 0, rooms: 1 };
+  const o = await call('POST', '/api/orders/hotel', { ...s, hotelId: hr.body.id, payMode: 'later', customer: { fullName: 'Prov Tester', phone: '+2348031112222', email: 'p@t.ng', country: 'Nigeria', gender: 'Male' } });
+  assert.equal(o.status, 200);
+  const adm = (await call('GET', '/api/admin/orders', null, cookie)).body.items.find(x => x.bookingId === o.body.bookingId);
+  assert.equal(adm.hotelProvider, 'Laith');
+  const slip = await call('GET', `/api/orders/${o.body.bookingId}/slip?t=${encodeURIComponent(o.body.token)}`);
+  assert.ok(!JSON.stringify(slip.body).includes('Laith'));
+  assert.ok(!JSON.stringify((await call('GET', '/api/hotels/search?' + new URLSearchParams(s))).body).includes('Laith'));
 });

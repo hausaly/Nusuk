@@ -25,7 +25,7 @@ export function normalizeHotel(b = {}, defaults = {}) {
   const city = CITIES.find(c => c.toLowerCase() === cityRaw) || (cityRaw.startsWith('mad') ? 'Madinah' : cityRaw.startsWith('mak') || cityRaw === 'mecca' ? 'Makkah' : '');
   const fac = Array.isArray(b.facilities) ? b.facilities : str(b.facilities, 600).split(/[,;|\n]/);
   const v = {
-    name: str(b.name, 120), city, address: str(b.address, 220), description: str(b.description, 140), roomType: str(b.roomType, 80),
+    name: str(b.name, 120), provider: str(b.provider, 80), city, address: str(b.address, 220), description: str(b.description, 140), roomType: str(b.roomType, 80),
     distanceM: b.distanceM === '' || b.distanceM == null ? null : Math.round(num(b.distanceM)),
     stars: b.stars === '' || b.stars == null ? 0 : Math.round(num(b.stars)),
     facilities: fac.map(x => str(x, 40)).filter(Boolean).slice(0, 20),
@@ -105,9 +105,9 @@ export function quoteHotel(id, s) {
 
 // ---------- Excel / CSV import ----------
 // Lean template: only the columns the platform really uses. (Cover images are added from the hotel form; an existing image is kept on re-upload.)
-export const TEMPLATE_COLUMNS = ['hotel_name', 'city', 'room_type', 'rate_per_night', 'currency', 'stars', 'distance_m', 'capacity', 'facilities', 'address', 'map_link', 'description', 'valid_from', 'valid_to', 'markup_pct'];
+export const TEMPLATE_COLUMNS = ['hotel_name', 'city', 'provider', 'room_type', 'rate_per_night', 'currency', 'stars', 'distance_m', 'capacity', 'facilities', 'address', 'map_link', 'description', 'valid_from', 'valid_to', 'markup_pct'];
 const ALIAS = {
-  hotel_name: 'name', name: 'name', hotel: 'name', city: 'city', destination: 'city', address: 'address', distance_m: 'distanceM', distance: 'distanceM', distance_to_haram: 'distanceM',
+  hotel_name: 'name', name: 'name', hotel: 'name', provider: 'provider', supplier: 'provider', hotel_provider: 'provider', vendor: 'provider', city: 'city', destination: 'city', address: 'address', distance_m: 'distanceM', distance: 'distanceM', distance_to_haram: 'distanceM',
   stars: 'stars', star: 'stars', facilities: 'facilities', amenities: 'facilities', room_type: 'roomType', room: 'roomType', roomtype: 'roomType',
   rate_per_night: 'cost', rate: 'cost', price: 'cost', cost: 'cost', price_per_night: 'cost', currency: 'currency', capacity: 'capacity', max_guests: 'capacity',
   featured: 'featured', map_link: 'mapUrl', map: 'mapUrl', google_map: 'mapUrl', map_url: 'mapUrl', location_link: 'mapUrl', active: 'active', live: 'active', visible: 'active', valid_from: 'validFrom', valid_to: 'validTo', markup_pct: 'markupPct', markup: 'markupPct', markup_fixed: 'markupFixed', description: 'description', short_description: 'description', about: 'description',
@@ -116,8 +116,8 @@ export function templateXlsx() {
   const col = k => TEMPLATE_COLUMNS.indexOf(k);
   const row = o => TEMPLATE_COLUMNS.map(k => o[k] ?? '');
   return writeXlsx([TEMPLATE_COLUMNS,
-    row({ hotel_name: 'Sample Makkah Hotel', city: 'Makkah', room_type: 'Double Room', rate_per_night: 450, currency: 'SAR', stars: 5, distance_m: 250, capacity: 3, facilities: 'Wi-Fi, Breakfast, Shuttle', address: 'Ibrahim Al-Khalil Rd, Makkah', map_link: 'https://maps.app.goo.gl/your-hotel-link', description: 'Walking distance to the Haram, ideal for families', valid_from: '2026-11-01', valid_to: '2027-03-31' }),
-    row({ hotel_name: 'Sample Madinah Hotel', city: 'Madinah', room_type: 'Quad Room', rate_per_night: 380, currency: 'SAR', stars: 4, distance_m: 120, capacity: 4, facilities: 'Wi-Fi, Breakfast', address: 'Central Area, Madinah', description: 'Quiet stay close to the Prophet’s Mosque', markup_pct: 12 })], 'Hotel rates');
+    row({ hotel_name: 'Sample Makkah Hotel', city: 'Makkah', provider: 'Provider name', room_type: 'Double Room', rate_per_night: 450, currency: 'SAR', stars: 5, distance_m: 250, capacity: 3, facilities: 'Wi-Fi, Breakfast, Shuttle', address: 'Ibrahim Al-Khalil Rd, Makkah', map_link: 'https://maps.app.goo.gl/your-hotel-link', description: 'Walking distance to the Haram, ideal for families', valid_from: '2026-11-01', valid_to: '2027-03-31' }),
+    row({ hotel_name: 'Sample Madinah Hotel', city: 'Madinah', provider: 'Provider name', room_type: 'Quad Room', rate_per_night: 380, currency: 'SAR', stars: 4, distance_m: 120, capacity: 4, facilities: 'Wi-Fi, Breakfast', address: 'Central Area, Madinah', description: 'Quiet stay close to the Prophet’s Mosque', markup_pct: 12 })], 'Hotel rates');
 }
 
 /** The current inventory in the same layout as the template, so it can be edited and uploaded straight back.
@@ -126,7 +126,7 @@ export function inventoryXlsx(list = records.list('hotels')) {
   const rows = [...list].sort((a, b) => a.city.localeCompare(b.city) || a.name.localeCompare(b.name) || a.roomType.localeCompare(b.roomType) || (a.validFrom || '').localeCompare(b.validFrom || ''));
   const any = f => rows.some(f);
   const cols = [
-    ['hotel_name', true, h => h.name], ['city', true, h => h.city], ['room_type', true, h => h.roomType], ['rate_per_night', true, h => h.cost], ['currency', true, h => h.currency],
+    ['hotel_name', true, h => h.name], ['city', true, h => h.city], ['provider', any(h => h.provider), h => h.provider || ''], ['room_type', true, h => h.roomType], ['rate_per_night', true, h => h.cost], ['currency', true, h => h.currency],
     ['stars', any(h => h.stars), h => h.stars || ''], ['distance_m', any(h => h.distanceM != null), h => h.distanceM ?? ''], ['capacity', true, h => h.capacity],
     ['facilities', any(h => h.facilities?.length), h => (h.facilities || []).join(', ')], ['address', any(h => h.address), h => h.address || ''], ['map_link', any(h => h.mapUrl), h => h.mapUrl || ''], ['description', any(h => h.description), h => h.description || ''],
     ['valid_from', any(h => h.validFrom), h => h.validFrom || ''], ['valid_to', any(h => h.validTo), h => h.validTo || ''],
@@ -180,7 +180,7 @@ export function upsertHotels(items, cols = null) {
     const cur = map.get(key(it));
     if (cur) {
       // a column that is not in the file leaves that field as it is (so a lean sheet never blanks details held elsewhere)
-      const keep = {}; if (cols) for (const k of ['address', 'mapUrl', 'description', 'distanceM', 'stars', 'facilities', 'capacity', 'active', 'featured']) if (!cols.has(k)) keep[k] = cur[k];
+      const keep = {}; if (cols) for (const k of ['provider', 'address', 'mapUrl', 'description', 'distanceM', 'stars', 'facilities', 'capacity', 'active', 'featured']) if (!cols.has(k)) keep[k] = cur[k];
       records.update('hotels', cur.id, { ...it, ...keep, offerPdf: it.offerPdf || cur.offerPdf || '', imageUrl: it.imageUrl || cur.imageUrl || imageOf(it.name) }); updated++;
     }
     else { map.set(key(it), records.create('hotels', withHotelImage(it))); created++; }

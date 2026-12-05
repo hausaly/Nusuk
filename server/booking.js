@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { records, settings, db } from './db.js';
 import { config } from './config.js';
-import { parseStay, quoteHotel, searchHotels, featuredHotels, normalizeHotel, parseRatesFile, upsertHotels, setHotelImage, withHotelImage, hotelKey, templateXlsx, inventoryXlsx, validDate, today, CITIES } from './hotels.js';
+import { parseStay, quoteHotel, searchHotels, featuredHotels, normalizeHotel, parseRatesFile, upsertHotels, setHotelImage, withHotelImage, hotelKey, inventoryStats, templateXlsx, inventoryXlsx, validDate, today, CITIES } from './hotels.js';
 
 export const STATIONS = ['Makkah Station', 'Madinah Station', 'Jeddah Airport', 'Jeddah Al-Sulaymaniyah', 'KAEC Station'];
 export const VEHICLES = [
@@ -311,7 +311,7 @@ export function registerBooking(k) {
 
   // ---------- admin: hotel inventory ----------
   const defaults = () => { const s = settings.all(); return { markupPct: Number(s.markupPct) || 0, markupFixed: Number(s.markupFixed) || 0 }; };
-  route('GET', '/api/admin/hotels', A, () => ({ items: records.list('hotels'), defaults: defaults(), fxRate: settings.all().fxRate ?? '' }));
+  route('GET', '/api/admin/hotels', A, () => ({ items: records.list('hotels'), defaults: defaults(), fxRate: settings.all().fxRate ?? '', stats: inventoryStats() }));
   route('POST', '/api/admin/hotels', A, ({ body }) => records.create('hotels', withHotelImage(must(normalizeHotel(body, defaults())))));
   route('PUT', '/api/admin/hotels/:id', A, ({ params, body }) => {
     const cur = records.get('hotels', params.id); if (!cur) throw new HttpError(404, 'Not found');

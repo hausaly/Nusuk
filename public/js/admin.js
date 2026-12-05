@@ -180,12 +180,13 @@ const b64=buf=>{let s='';const u=new Uint8Array(buf);for(let i=0;i<u.length;i+=0
 const resizeImg=(file,max=1200)=>new Promise((ok,no)=>{const fr=new FileReader();fr.onerror=no;fr.onload=()=>{const img=new Image();img.onerror=no;img.onload=()=>{const r=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.round(img.width*r);c.height=Math.round(img.height*r);c.getContext('2d').drawImage(img,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.82).split(',')[1])};img.src=fr.result};fr.readAsDataURL(file)});
 const NG=n=>'₦'+Number(n).toLocaleString('en-NG');
 VIEWS.hotels=async mn=>{
-  let {items,defaults,fxRate}=await api('GET','/api/admin/hotels'); fxRate=Number(fxRate)||0; let q='';
+  let {items,defaults,fxRate,stats}=await api('GET','/api/admin/hotels'); fxRate=Number(fxRate)||0; let q='';
   const nightly=h=>{const base=h.currency=='SAR'?(fxRate>0?h.cost*fxRate:null):h.cost;return base==null?null:Math.round(base*(1+(h.markupPct||0)/100)+(+h.markupFixed||0))};
-  const reload=async()=>{items=(await api('GET','/api/admin/hotels')).items;draw()};
+  const reload=async()=>{({items,stats}=await api('GET','/api/admin/hotels'));draw()};
   const draw=()=>{
     const R=items.filter(h=>JSON.stringify(h).toLowerCase().includes(q));
     mn.innerHTML=`<h2>Hotel Inventory</h2><p class="mu">${items.length} rate${items.length==1?'':'s'} · Makkah &amp; Madinah · shown to clients on the Book &amp; Manage page, cheapest first.</p>
+    <div class="cards" aria-label="Inventory summary"><div><b>${stats.madinah}</b>Madinah properties<small class="mu">live</small></div><div><b>${stats.makkah}</b>Makkah properties<small class="mu">live</small></div><div><b>${stats.closed}</b>Closed properties<small class="mu">inactive or unavailable</small></div><div><b>${stats.rooms}</b>Available rooms<small class="mu">bookable room rates</small></div></div>
     ${fxRate>0?'':'<div class="callout" style="margin:0 0 12px"><div><b>Platform FX rate not set.</b> Hotels priced in SAR are hidden from clients until you set it in <b>Settings</b>.</div></div>'}
     <div class="toolbar"><input id="q" placeholder="Search hotels…" value="${esc(q)}" aria-label="Search"><button class="btn sm" id="add">Add hotel</button><button class="btn sm" id="bulk">Bulk upload (Excel / CSV)</button><button class="btn sm" id="photos">Upload hotel photos</button><input type="file" id="pf" accept="image/jpeg,image/png,image/webp" multiple hidden><a class="btn sm o" href="api/admin/hotels-export.xlsx">Download current inventory</a><a class="btn sm o" href="api/admin/hotels-template.xlsx">Blank template</a></div>
     <div id="hu"></div><div id="hf"></div>
@@ -229,7 +230,7 @@ VIEWS.hotels=async mn=>{
     $('pc').onclick=()=>$('hu').innerHTML='';
     await reload2();
   };
-  const reload2=async()=>{items=(await api('GET','/api/admin/hotels')).items;const keep=$('hu').innerHTML;draw();$('hu').innerHTML=keep;$('uc')&&($('uc').onclick=()=>$('hu').innerHTML='');$('pc')&&($('pc').onclick=()=>$('hu').innerHTML='')};
+  const reload2=async()=>{({items,stats}=await api('GET','/api/admin/hotels'));const keep=$('hu').innerHTML;draw();$('hu').innerHTML=keep;$('uc')&&($('uc').onclick=()=>$('hu').innerHTML='');$('pc')&&($('pc').onclick=()=>$('hu').innerHTML='')};
   const form=h=>{
     $('hu').innerHTML='';const v=h||{city:'Makkah',currency:'SAR',capacity:4,stars:4,markupPct:defaults.markupPct,markupFixed:defaults.markupFixed,active:true,facilities:[]};
     $('hf').innerHTML=`<div class="box" style="margin-bottom:14px"><h3>${h?'Edit hotel rate':'Add hotel rate'}</h3><form id="ef">

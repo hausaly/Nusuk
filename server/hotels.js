@@ -188,6 +188,21 @@ export function upsertHotels(items, cols = null) {
   return { created, updated };
 }
 
+/** Live counts for the admin Hotel Inventory header. A rate row is "bookable" when it is switched on, not expired and priced
+ *  (SAR rates need the platform FX rate). A property (hotel name + city) is live when it has at least one bookable row,
+ *  and closed when it has rows but none of them is bookable. "Available rooms" counts the bookable room rates. */
+export function inventoryStats() {
+  const fx = Number(settings.all().fxRate) || 0, t = today(), props = new Map();
+  let rooms = 0;
+  for (const h of records.list('hotels')) {
+    const k = hotelKey(h.name) + '|' + h.city, ok = !!h.active && !(h.validTo && h.validTo < t) && nightlyNgn(h, fx) != null;
+    const e = props.get(k) || { city: h.city, live: false }; if (ok) { e.live = true; rooms++; } props.set(k, e);
+  }
+  let madinah = 0, makkah = 0, closed = 0;
+  for (const e of props.values()) { if (!e.live) closed++; else if (e.city === 'Madinah') madinah++; else if (e.city === 'Makkah') makkah++; }
+  return { madinah, makkah, closed, rooms, properties: props.size };
+}
+
 /** Up to `limit` offers for the home of the booking page: hotels flagged "featured" first, then the cheapest. One card per hotel. */
 export function featuredHotels(limit = 3) {
   const fx = Number(settings.all().fxRate) || 0, t = today(), seen = new Map();

@@ -699,3 +699,22 @@ test('hotel photos: one photo per hotel shared by all its rows; photos can arriv
   assert.equal(rep.status, 200);
   assert.equal(new Set(records.list('hotels').filter(h => h.name === 'Photo Test Hotel').map(h => h.imageUrl)).size, 1);
 });
+
+test('hotel inventory stats: live properties per city, closed properties, bookable room rates', async () => {
+  const base = (await call('GET', '/api/admin/hotels', null, cookie)).body.stats;
+  const mk = (over) => call('POST', '/api/admin/hotels', hotelRow({ currency: 'NGN', cost: 20000, ...over }), cookie);
+  const a = await mk({ name: 'Stats Madinah Inn', city: 'Madinah', roomType: 'Double Room' });
+  await mk({ name: 'Stats Madinah Inn', city: 'Madinah', roomType: 'Quad Room' });           // 2nd room of the same property
+  const b = await mk({ name: 'Stats Makkah Tower', city: 'Makkah', roomType: 'Double Room' });
+  let s = (await call('GET', '/api/admin/hotels', null, cookie)).body.stats;
+  assert.equal(s.madinah, base.madinah + 1);                 // one property, however many rooms
+  assert.equal(s.makkah, base.makkah + 1);
+  assert.equal(s.rooms, base.rooms + 3);
+  assert.equal(s.closed, base.closed);
+  await call('PUT', '/api/admin/hotels/' + b.body.id, { active: false }, cookie);              // switch the only Makkah row off -> closed
+  s = (await call('GET', '/api/admin/hotels', null, cookie)).body.stats;
+  assert.equal(s.makkah, base.makkah); assert.equal(s.closed, base.closed + 1); assert.equal(s.rooms, base.rooms + 2);
+  await call('PUT', '/api/admin/hotels/' + a.body.id, { active: false }, cookie);              // one room off, property still live
+  s = (await call('GET', '/api/admin/hotels', null, cookie)).body.stats;
+  assert.equal(s.madinah, base.madinah + 1); assert.equal(s.rooms, base.rooms + 1);
+});

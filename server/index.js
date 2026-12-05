@@ -6,6 +6,7 @@ import { records, settings, db } from './db.js';
 import * as auth from './auth.js';
 import * as v from './validate.js';
 import { registerBooking, paymentMode } from './booking.js';
+import { bookingAvailability } from './hotels.js';
 
 auth.bootstrapAdmin();
 let payHandler = (req, res) => { res.writeHead(404); res.end(); };   // set by registerBooking()
@@ -128,7 +129,7 @@ route('GET', '/api/admin/summary', A, () => {
     orders: ords.length, pendingOrders: ords.filter(o => o.status === 'Pending').length,
     revenue: paid.reduce((t, o) => t + (o.amount || 0), 0), hotels: records.count('hotels'),
     byService: v.SERVICES.map(s => ({ service: s, count: reqs.filter(r => r.service === s).length })),
-    payment: paymentMode(),
+    payment: paymentMode(), hotelAvailability: bookingAvailability(),
   };
 });
 

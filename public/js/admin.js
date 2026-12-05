@@ -23,12 +23,23 @@ async function show(tab){
   const mn=$('mn');mn.innerHTML='<p>Loading…</p>';
   try{await VIEWS[tab](mn)}catch(e){if(e.status==401){onLogout();return}mn.innerHTML=`<p class="err">${esc(e.message)}</p>`}}
 
+// ---- hotel booking availability panel (overview)
+const fmtD=d=>new Date(d+'T00:00:00Z').toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric',timeZone:'UTC'});
+const AV={bookable:['Bookable','ok'],partial:['Partially available','part'],unavailable:['Fully unavailable','no']};
+const availability=a=>!a?'':`<h3>Hotel Booking Availability</h3><p class="mu" style="margin-top:0">Current bookable check-in dates across hotel inventory. Updates automatically from your hotel rates.</p>
+  <div class="avl">${['Makkah','Madinah'].map(c=>{const x=a[c],[lb,cl]=AV[x.status];return `<div class="av"><div class="avh"><b>${c.toUpperCase()}</b><span class="avs ${cl}">${lb}</span></div>
+    <div class="avr"><span>Available from</span><b>${x.from?fmtD(x.from):'—'}</b></div>
+    <div class="avr"><span>Last available date</span><b>${x.from?(x.openEnded?'No end date':fmtD(x.until)):'—'}</b></div>
+    ${x.gaps.length?`<p class="avn">Not bookable: ${x.gaps.slice(0,2).map(g=>g[0]==g[1]?fmtD(g[0]):fmtD(g[0])+' – '+fmtD(g[1])).join('; ')}${x.gaps.length>2?` and ${x.gaps.length-2} more`:''}</p>`:''}
+    ${x.status=='unavailable'?'<p class="avn">No live, priced hotel rates. Add or switch on rates in Hotel Inventory.</p>':''}</div>`}).join('')}</div>`;
+
 // ---- overview
 const VIEWS={};
 VIEWS.overview=async mn=>{const s=await api('GET','/api/admin/summary');
   const pay={paystack:'Paystack (online)',simulation:'Test mode (simulated)',off:'Manual — you mark orders as paid'}[s.payment]||s.payment;
   mn.innerHTML=`<h2>Overview</h2><div class="cards"><div><b>${s.requests}</b>Service requests</div><div><b>${s.newRequests}</b>New (unanswered)</div><div><b>${s.orders}</b>DIY orders</div><div><b>${s.pendingOrders}</b>Orders to fulfil</div><div><b>₦${Number(s.revenue).toLocaleString('en-NG')}</b>Paid hotel revenue</div><div><b>${s.hotels}</b>Hotel rates</div></div>
   <p class="mu">Online payments: <b>${esc(pay)}</b>${s.payment=='off'?' Hotel bookings are reservations; open an order and click <b>Mark as PAID</b> once the client has paid.':''}</p>
+  ${availability(s.hotelAvailability)}
   <h3>Requests by service</h3><div class="tw"><table><tr><th>Service</th><th>Requests</th></tr>${s.byService.map(r=>`<tr><td>${esc(r.service)}</td><td>${r.count}</td></tr>`).join('')}</table></div>`};
 
 // ---- requests & bookings (shared list UI)

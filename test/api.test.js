@@ -772,3 +772,28 @@ test('hotel provider: saved per hotel, in the Excel export/import, copied to the
   assert.ok(!JSON.stringify(slip.body).includes('Laith'));
   assert.ok(!JSON.stringify((await call('GET', '/api/hotels/search?' + new URLSearchParams(s))).body).includes('Laith'));
 });
+
+test('hotel booking availability: first / last check-in, gaps and status from the rate rows', async () => {
+  const { coverage } = await import('../server/hotels.js');
+  const T = '2026-12-05', r = (o) => ({ active: true, cost: 100, currency: 'NGN', markupPct: 0, markupFixed: 0, ...o });
+  // nothing bookable
+  assert.equal(coverage([], T, 412.5).status, 'unavailable');
+  assert.equal(coverage([r({ active: false, validFrom: '2027-01-01', validTo: '2027-12-31' }), r({ validTo: '2026-12-01' })], T, 412.5).status, 'unavailable');
+  assert.equal(coverage([r({ currency: 'SAR', validFrom: '2027-01-01', validTo: '2027-12-31' })], T, 0).status, 'unavailable');   // SAR rate, no FX rate -> hidden from clients
+  // one range opening later: first check-in = its start, last = the night before its end
+  let c = coverage([r({ validFrom: '2027-01-01', validTo: '2027-12-31' })], T, 0);
+  assert.deepEqual([c.status, c.from, c.until, c.openEnded], ['partial', '2027-01-01', '2027-12-30', false]);
+  // two touching ranges merge; a range that is open at both ends is bookable today with no end date
+  c = coverage([r({ validFrom: '2027-01-01', validTo: '2027-03-01' }), r({ validFrom: '2027-03-01', validTo: '2027-06-01' })], T, 0);
+  assert.deepEqual([c.from, c.until, c.gaps.length], ['2027-01-01', '2027-05-31', 0]);
+  c = coverage([r({})], T, 0); assert.deepEqual([c.status, c.from, c.openEnded], ['bookable', T, true]);
+  // a hotel valid now plus another opening later leaves a gap that is reported
+  c = coverage([r({ validTo: '2027-01-11' }), r({ validFrom: '2027-02-01', validTo: '2027-03-01' })], T, 0);
+  assert.equal(c.status, 'partial'); assert.deepEqual(c.gaps, [['2027-01-11', '2027-01-31']]); assert.equal(c.from, T); assert.equal(c.until, '2027-02-28');
+  // an expired row is ignored; a past start counts from today
+  c = coverage([r({ validFrom: '2026-01-01', validTo: '2027-02-01' })], T, 0); assert.deepEqual([c.status, c.from, c.until], ['bookable', T, '2027-01-31']);
+  // the dashboard summary carries both cities for admin and staff
+  const sm = (await call('GET', '/api/admin/summary', null, cookie)).body.hotelAvailability;
+  for (const city of ['Makkah', 'Madinah']) assert.ok(['bookable', 'partial', 'unavailable'].includes(sm[city].status), city);
+  assert.equal((await call('GET', '/api/admin/summary')).status, 401);
+});

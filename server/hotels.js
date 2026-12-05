@@ -203,6 +203,40 @@ export function inventoryStats() {
   return { madinah, makkah, closed, rooms, properties: props.size };
 }
 
+const addDays = (d, n) => { const x = new Date(d + 'T00:00:00Z'); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); };
+const OPEN_END = '9999-12-31';
+
+/** Pure calculation behind the admin "Hotel Booking Availability" panel, from rate rows already limited to one city.
+ *  A row is bookable when it is live, priced and not expired. Its check-in dates run from its start (or today, if later)
+ *  to the night before its end date (a stay needs at least one night); no end date means open-ended.
+ *  The rows' date ranges are merged: "Available from" / "Last available date" are the earliest and latest check-in dates
+ *  at least one hotel can take, and any days in between that no hotel covers are reported as gaps.
+ *  Status: bookable = one unbroken range that starts today; partial = bookable ranges with gaps or opening later;
+ *  unavailable = nothing bookable. */
+export function coverage(rows, t, fx) {
+  const iv = [];
+  for (const h of rows) {
+    if (!h.active || nightlyNgn(h, fx) == null || (h.validTo && h.validTo < t)) continue;
+    const start = h.validFrom && h.validFrom > t ? h.validFrom : t, end = h.validTo ? addDays(h.validTo, -1) : OPEN_END;
+    if (start <= end) iv.push([start, end]);
+  }
+  if (!iv.length) return { status: 'unavailable', from: null, until: null, openEnded: false, gaps: [], rates: 0 };
+  iv.sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));
+  const merged = [iv[0].slice()], gaps = [];
+  for (const [a, b] of iv.slice(1)) {
+    const last = merged[merged.length - 1];
+    if (a <= addDays(last[1], 1)) { if (b > last[1]) last[1] = b; }
+    else { gaps.push([addDays(last[1], 1), addDays(a, -1)]); merged.push([a, b]); }
+  }
+  const from = merged[0][0], end = merged[merged.length - 1][1];
+  return { status: merged.length === 1 && from === t ? 'bookable' : 'partial', from, until: end === OPEN_END ? null : end, openEnded: end === OPEN_END, gaps, rates: iv.length };
+}
+
+export function bookingAvailability() {
+  const fx = Number(settings.all().fxRate) || 0, t = today(), all = records.list('hotels');
+  return Object.fromEntries(CITIES.map(c => [c, coverage(all.filter(h => h.city === c), t, fx)]));
+}
+
 /** Up to `limit` offers for the home of the booking page: hotels flagged "featured" first, then the cheapest. One card per hotel. */
 export function featuredHotels(limit = 3) {
   const fx = Number(settings.all().fxRate) || 0, t = today(), seen = new Map();

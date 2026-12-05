@@ -1,0 +1,18 @@
+# /etc/systemd/system/hausaly-bills.service
+[Unit]
+Description=Hausaly Bills Tracker
+After=network.target
+
+[Service]
+User=bills
+WorkingDirectory=/opt/hausaly-bills
+EnvironmentFile=/opt/hausaly-bills/.env
+ExecStart=/usr/bin/node --disable-warning=ExperimentalWarning server/index.js
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/hausaly-bills
+
+[Install]
+WantedBy=multi-user.target

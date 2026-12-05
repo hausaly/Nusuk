@@ -1,0 +1,14 @@
+{
+  "name": "hausaly-bills-tracker",
+  "version": "1.0.0",
+  "description": "Hausaly EduTravels Ltd — recurring bills tracker (zero dependencies, Node 22 + SQLite)",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node --disable-warning=ExperimentalWarning server/index.js",
+    "dev": "node --disable-warning=ExperimentalWarning --watch server/index.js",
+    "test": "node --disable-warning=ExperimentalWarning --test test/*.test.js",
+    "seed:demo": "node --disable-warning=ExperimentalWarning scripts/seed-demo.js"
+  }
+}

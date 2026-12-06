@@ -1,0 +1,58 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+:root{--g:#DDB47F;--g2:#F3D9AE;--bg:#0A1C17}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;font-family:Inter,sans-serif;color:#fff;overflow:hidden;
+background:radial-gradient(ellipse at 80% 0%,#17463A 0%,transparent 55%),radial-gradient(ellipse at 0% 100%,#12382E 0%,transparent 55%),var(--bg);position:relative}
+.pat{position:absolute;inset:0;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='92'%3E%3Cpath d='M40 2 78 24v44L40 90 2 68V24z' fill='none' stroke='%23DDB47F' stroke-width='1.5'/%3E%3C/svg%3E")}
+.frame{position:absolute;inset:26px;border:1.5px solid rgba(221,180,126,.45);border-radius:6px}
+.wrap{position:absolute;inset:26px;padding:36px 54px 0}
+.top{display:flex;justify-content:space-between;align-items:center}
+.top img{height:128px}
+.live{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,var(--g2),var(--g));color:#0A1C17;font-weight:800;letter-spacing:3px;font-size:19px;padding:13px 26px;border-radius:40px}
+.live i{width:12px;height:12px;border-radius:50%;background:#0E7A4F;box-shadow:0 0 0 5px rgba(14,122,79,.3)}
+h2{font-family:'Bitstream Charter',serif;font-style:italic;font-weight:400;font-size:50px;color:var(--g2);margin-top:22px;line-height:1.1}
+h1{font-family:'Inter Display',Inter;font-weight:900;font-size:118px;line-height:.9;letter-spacing:-2px;margin-top:10px;text-transform:uppercase}
+h1 span{background:linear-gradient(180deg,var(--g2),var(--g) 70%,#B98F58);-webkit-background-clip:text;color:transparent}
+.sub{display:inline-flex;align-items:center;gap:16px;margin-top:22px;font-size:29px;font-weight:600;letter-spacing:.5px}
+.sub:before,.sub:after{content:"";width:56px;height:2px;background:var(--g)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.card{background:linear-gradient(160deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:1px solid rgba(221,180,126,.4);border-radius:18px;padding:22px 20px 20px;text-align:center}
+.card b{display:block;font-family:'Inter Display';font-weight:900;font-size:76px;line-height:1;color:var(--g2)}
+.card p{font-size:20px;line-height:1.3;margin-top:10px;font-weight:600}
+.card small{display:block;color:var(--g);font-size:15px;letter-spacing:2px;margin-top:6px;font-weight:700;text-transform:uppercase}
+.price{margin-top:20px;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(100deg,#F3D9AE,#DDB47F 60%,#C79B62);color:#0A1C17;border-radius:20px;padding:22px 36px}
+.price .l{font-size:22px;font-weight:700;line-height:1.3}
+.price .l em{font-style:normal;font-size:16px;letter-spacing:2px;text-transform:uppercase;display:block;opacity:.75}
+.price b{font-family:'Inter Display';font-weight:900;font-size:84px;letter-spacing:-2px;line-height:1}
+.price .r{text-align:right;font-weight:800;font-size:20px;line-height:1.25}
+.sec{margin-top:26px;display:flex;align-items:center;gap:16px;font-weight:800;letter-spacing:4px;font-size:19px;color:var(--g)}
+.sec:after{content:"";flex:1;height:1px;background:rgba(221,180,126,.45)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+.it{display:flex;align-items:center;gap:14px;background:rgba(255,255,255,.06);border-radius:14px;padding:16px 16px;font-size:19px;font-weight:600;line-height:1.2}
+.it svg{flex:none;width:44px;height:44px;padding:9px;border-radius:12px;background:var(--g);stroke:#0A1C17;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.foot{position:absolute;left:0;right:0;bottom:0;height:128px;background:linear-gradient(100deg,#F3D9AE,#DDB47F);color:#0A1C17;display:flex;align-items:center;justify-content:space-between;padding:0 54px}
+.foot small{font-size:16px;letter-spacing:3px;font-weight:700;opacity:.7;display:block}
+.foot strong{font-size:30px;font-weight:900}
+.url{background:#0A1C17;color:var(--g2);font-weight:800;font-size:30px;padding:16px 30px;border-radius:50px;display:flex;align-items:center;gap:12px}
+</style></head><body><div class="pat"></div><div class="frame"></div>
+<div class="wrap">
+<div class="top"><img src="logo_gold.png"><div class="live"><i></i>NOW LIVE</div></div>
+<h2>It's launched and now live!</h2>
+<h1><span>Nusuk<br>Consult App</span></h1>
+<div class="sub">Hotels Bookings – Makkah / Madinah</div>
+<div class="stats">
+<div class="card"><b>9</b><p>Properties (Hotels)</p><small>in Madinah</small></div>
+<div class="card"><b>22</b><p>Properties (Hotels)</p><small>in Makkah</small></div>
+<div class="card"><b>323</b><p>Available (Bookable) Rooms</p><small>live now</small></div></div>
+<div class="price"><div class="l"><em>As low as</em>per quad room<br>(4 beds)</div><b>₦27,403</b></div>
+<div class="sec">WHAT THE PLATFORM OFFERS</div>
+<div class="grid">
+<div class="it"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-6A8 8 0 1 1 21 12z"/></svg>Advisory &amp; Consultation</div>
+<div class="it"><svg viewBox="0 0 24 24"><path d="M3 19V6M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/></svg>Hotels Booking</div>
+<div class="it"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/></svg>HHR Train Booking</div>
+<div class="it"><svg viewBox="0 0 24 24"><path d="M3 15v-3l2-5h14l2 5v3zM3 15v3M21 15v3M3 12h18"/><circle cx="7" cy="15" r=".5"/><circle cx="17" cy="15" r=".5"/></svg>Transfer Booking</div>
+<div class="it"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg>Umrah Visa Booking</div>
+<div class="it"><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 8h20v4H2zM12 8v12M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0"/></svg>Offers: Mutawef, Bed Space</div>
+</div></div>
+<div class="foot"><div><small>FROM</small><strong>Hausaly Edutravels Ltd</strong></div><div class="url"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#DDB47F" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>www.hausaly.com/nusuk</div></div>
+</body></html>

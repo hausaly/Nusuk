@@ -1,0 +1,90 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+:root{--b:#0B3FBF;--b2:#1E63E9;--nv:#0A1F5C;--g:#DDB47F;--gd:#B98F58;--y:#F6C453}
+*{box-sizing:border-box;margin:0;padding:0}
+body{width:1080px;height:1350px;font-family:Inter,sans-serif;color:var(--nv);overflow:hidden;position:relative;
+background:radial-gradient(circle at 85% 12%,#fff 0,transparent 38%),linear-gradient(180deg,#F4F9FF 0%,#D6E6FC 55%,#B9D2F8 100%)}
+.bub{position:absolute;border-radius:50%;background:rgba(255,255,255,.55)}
+.tab{position:absolute;left:0;top:0;width:290px;height:215px;background:#fff;border-bottom-right-radius:110px;display:flex;align-items:center;justify-content:center;box-shadow:0 10px 30px rgba(30,99,233,.12)}
+.tab img{height:150px}
+.from{position:absolute;right:48px;top:48px;text-align:right}
+.from small{display:block;font-size:15px;letter-spacing:3px;font-weight:700;color:#5b74b8}
+.from b{font-size:25px;font-weight:800;color:var(--b)}
+.badge{position:absolute;right:48px;top:204px;display:flex;align-items:center;gap:10px;background:var(--b);color:#fff;font-weight:800;font-size:17px;letter-spacing:3px;padding:11px 22px;border-radius:30px}
+.badge i{width:11px;height:11px;border-radius:50%;background:#42E08B;box-shadow:0 0 0 4px rgba(66,224,139,.35)}
+.plane{position:absolute;right:30px;top:8px}
+.hl{position:absolute;left:60px;top:232px;font-size:44px;font-weight:700;color:var(--nv);letter-spacing:-.5px}
+.hl em{font-style:normal;background:var(--y);padding:0 14px;border-radius:10px;margin-left:4px}
+h1{position:absolute;left:54px;top:290px;font-family:'Inter Display',Inter;font-weight:900;font-size:110px;line-height:.9;letter-spacing:-4px;text-transform:uppercase;
+background:linear-gradient(180deg,#0B3FBF 20%,#2F7BF2);-webkit-background-clip:text;color:transparent}
+.sub{position:absolute;left:60px;top:500px;background:var(--nv);color:#fff;font-weight:700;font-size:28px;padding:13px 30px;border-radius:14px}
+.sub span{color:var(--y)}
+.chk{position:absolute;left:60px;top:590px;width:520px}
+.chk div{display:flex;align-items:center;gap:16px;font-size:27px;font-weight:600;margin-bottom:12px;line-height:1.15}
+.chk div:before{content:"✓";flex:none;width:38px;height:38px;border-radius:50%;background:#1FB36B;color:#fff;font-weight:900;font-size:23px;display:flex;align-items:center;justify-content:center}
+.chk b{font-family:'Inter Display';font-weight:900;font-size:40px;color:var(--b)}
+.price{position:absolute;left:60px;top:806px;width:520px;background:linear-gradient(120deg,#FBD777,var(--y));border-radius:20px;padding:16px 28px 16px;box-shadow:0 14px 28px rgba(185,143,88,.35)}
+.price small{font-size:17px;font-weight:800;letter-spacing:2.5px;text-transform:uppercase}
+.price b{display:block;font-family:'Inter Display';font-weight:900;font-size:76px;line-height:1.05;letter-spacing:-2px;color:var(--nv)}
+.price span{font-size:21px;font-weight:700}
+/* phone */
+.phone{position:absolute;left:668px;top:512px;width:290px;height:440px;border-radius:44px;background:#0b1430;padding:11px;transform:rotate(5deg);box-shadow:0 30px 50px rgba(10,31,92,.35)}
+.scr{width:100%;height:100%;border-radius:34px;background:#F4F8FF;overflow:hidden;position:relative}
+.sb{height:56px;background:linear-gradient(135deg,#0B3FBF,#1E63E9);color:#fff;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;font-weight:800;font-size:17px}
+.sb svg{height:26px}
+.tabs{display:flex;gap:8px;padding:12px 14px 4px}
+.tabs span{flex:1;text-align:center;font-size:13px;font-weight:800;padding:8px 0;border-radius:20px;background:#fff;color:var(--b);border:1.5px solid #cfdcf7}
+.tabs span.on{background:var(--b);color:#fff;border-color:var(--b)}
+.hc{margin:8px 14px;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 6px 14px rgba(11,63,191,.1)}
+.hc .im{height:72px;position:relative}
+.hc .t{padding:9px 12px 11px;font-size:13px;font-weight:700;display:flex;justify-content:space-between;align-items:center}
+.hc .t small{display:block;font-weight:600;color:#6b7fae;font-size:11px}
+.hc .t i{font-style:normal;background:var(--y);padding:5px 9px;border-radius:9px;font-weight:900;font-size:12px}
+.nav{position:absolute;bottom:0;left:0;right:0;height:56px;background:#fff;display:flex;justify-content:space-around;align-items:center;border-top:1px solid #e0e8f8}
+.nav b{width:30px;height:30px;border-radius:9px;background:#E6EEFF}
+.nav b:first-child{background:var(--b)}
+/* offers */
+.off{position:absolute;left:44px;right:44px;top:1128px;height:0}
+.offers{position:absolute;left:44px;right:44px;top:975px}
+.footer{position:absolute;left:0;right:0;bottom:0;height:230px;background:linear-gradient(180deg,#1E63E9,#0B3FBF);border-top-left-radius:90px;border-top-right-radius:90px}
+.card{position:absolute;left:44px;right:44px;top:1008px;background:#fff;border-radius:26px;box-shadow:0 16px 36px rgba(11,63,191,.2);padding:20px 26px 16px}
+.card h3{font-size:16px;letter-spacing:4px;font-weight:800;color:var(--b);margin-bottom:12px;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px 14px}
+.it{display:flex;align-items:center;gap:11px;font-size:18px;font-weight:700;line-height:1.15}
+.it svg{flex:none;width:40px;height:40px;padding:8px;border-radius:12px;background:#E6EEFF;stroke:var(--b);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.cta{position:absolute;left:0;right:0;bottom:0;height:128px;display:flex;align-items:center;justify-content:space-between;padding:0 54px;color:#fff}
+.cta small{display:block;font-size:15px;letter-spacing:3px;font-weight:700;opacity:.8}
+.cta strong{font-size:29px;font-weight:900}
+.url{background:#fff;color:var(--b);font-weight:900;font-size:29px;padding:16px 30px;border-radius:50px;display:flex;align-items:center;gap:12px}
+</style></head><body>
+<div class="bub" style="width:420px;height:420px;right:-120px;top:380px"></div>
+<div class="bub" style="width:260px;height:260px;left:-90px;top:1000px;opacity:.6"></div>
+<svg class="plane" width="400" height="190" viewBox="0 0 400 190" fill="none"><path d="M0 170C70 160 90 70 160 90S230 150 270 70" stroke="#2F7BF2" stroke-width="3" stroke-dasharray="3 12" stroke-linecap="round"/><g transform="translate(255 22) rotate(20) scale(1.5)"><path d="M32 4c2 0 3 1 3 3v12l22 12v5l-22-5v13l7 6v4l-10-3-10 3v-4l7-6V31L2 36v-5l22-12V7c0-2 1-3 3-3z" fill="#0B3FBF"/></g></svg>
+<div class="tab"><img src="logo_gold.png"></div>
+<div class="badge"><i></i>NOW LIVE</div>
+<div class="hl">It's launched and <em>now live!</em></div>
+<h1>Nusuk<br>Consult App</h1>
+<div class="sub">Hotels Bookings – <span>Makkah / Madinah</span></div>
+<div class="chk">
+<div><span><b>9</b> Properties (Hotels) in Madinah</span></div>
+<div><span><b>22</b> Properties (Hotels) in Makkah</span></div>
+<div><span><b>323</b> Available (Bookable) Rooms</span></div></div>
+<div class="price"><small>As low as</small><b>₦27,403</b><span>per quad room (4 beds)</span></div>
+<div class="phone"><div class="scr">
+<div class="sb"><span>Nusuk Consult</span><span>☰</span></div>
+<div class="tabs"><span class="on">Makkah</span><span>Madinah</span></div>
+<div class="hc"><div class="im" style="background:linear-gradient(180deg,#9CC4FF,#E6F0FF 70%)"><svg viewBox="0 0 280 104" width="100%" height="72"><rect x="170" y="14" width="26" height="90" fill="#0B3FBF"/><rect x="164" y="40" width="38" height="14" fill="#1E63E9"/><path d="M183 0l5 14h-10z" fill="#DDB47F"/><rect x="60" y="62" width="48" height="42" fill="#111"/><rect x="60" y="72" width="48" height="5" fill="#DDB47F"/><rect x="0" y="92" width="280" height="12" fill="#7BA7EE"/></svg></div>
+<div class="t"><div>Makkah Hotels<small>Quad room (4 beds)</small></div><i>₦27,403</i></div></div>
+<div class="hc"><div class="im" style="background:linear-gradient(180deg,#B7D5FF,#EAF3FF 70%)"><svg viewBox="0 0 280 104" width="100%" height="72"><path d="M70 96V62a30 30 0 0 1 60 0v34z" fill="#1FB36B"/><rect x="62" y="96" width="76" height="8" fill="#0B3FBF"/><rect x="150" y="30" width="10" height="74" fill="#0B3FBF"/><path d="M155 14l6 16h-12z" fill="#DDB47F"/><rect x="200" y="30" width="10" height="74" fill="#0B3FBF"/><path d="M205 14l6 16h-12z" fill="#DDB47F"/></svg></div>
+<div class="t"><div>Madinah Hotels<small>Quad room (4 beds)</small></div><i>Book now</i></div></div>
+<div class="nav"><b></b><b></b><b></b><b></b></div></div></div>
+<div class="footer"></div>
+<div class="card"><h3>WHAT THE PLATFORM OFFERS</h3><div class="grid">
+<div class="it"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-11.5 7.2L3 21l1.8-6A8 8 0 1 1 21 12z"/></svg>Advisory &amp; Consultation services</div>
+<div class="it"><svg viewBox="0 0 24 24"><path d="M3 19V6M3 14h18v5M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.5"/></svg>Hotels Booking</div>
+<div class="it"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l2-4M15 21l-2-4"/></svg>HHR Train Booking</div>
+<div class="it"><svg viewBox="0 0 24 24"><path d="M3 15v-3l2-5h14l2 5v3zM3 15v3M21 15v3M3 12h18"/></svg>Transfer Booking</div>
+<div class="it"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M9 16h6"/></svg>Umrah Visa Booking</div>
+<div class="it"><svg viewBox="0 0 24 24"><path d="M20 12v8H4v-8M2 8h20v4H2zM12 8v12M12 8c-2-4-6-3-5 0M12 8c2-4 6-3 5 0"/></svg>Offers (Mutawef, Bed Space Booking)</div>
+</div></div>
+<div class="cta"><div><small>FROM</small><strong>Hausaly Edutravels Ltd</strong></div><div class="url"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#0B3FBF" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>www.hausaly.com/nusuk</div></div>
+</body></html>
